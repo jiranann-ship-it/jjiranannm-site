@@ -646,9 +646,9 @@ html.lb-lock, html.lb-lock body { overflow: hidden; }
 /* ---- About me (Figma) ---- */
 
 .ab-photo { position: absolute; display: block; }
-.ab-name h1 { font-size: 48px; font-weight: 700; line-height: 1.12; color: var(--plum); }
-.ab-name p { margin-top: 4px; font-size: 20px; font-weight: 500; color: #ff9ec1; }
-.ab-hello { position: absolute; font-size: 30px; font-weight: 500; line-height: 1.32; color: var(--plum); letter-spacing: 0; }
+.ab-name h1 { font-size: 42px; font-weight: 700; line-height: 1.12; color: var(--plum); }
+.ab-name p { margin-top: 4px; font-size: 18px; font-weight: 500; color: #ff9ec1; }
+.ab-hello { position: absolute; font-size: 26px; font-weight: 500; line-height: 1.32; color: var(--plum); letter-spacing: 0; }
 .ab-hello p + p { margin-top: 1.32em; }
 .ab-hello .w { font-style: normal; transition: font-weight .18s; }
 .ab-hello .w:hover { font-weight: 700; font-style: italic; }
@@ -658,15 +658,15 @@ html.lb-lock, html.lb-lock body { overflow: hidden; }
 .ab-pic.wiggle:hover { position: absolute; }
 .ab-cv { position: absolute; display: grid; grid-template-columns: 1fr 380px; column-gap: 80px; color: #8e1b7b; }
 .ab-col { display: flex; flex-direction: column; gap: 64px; }
-.ab-h { font-size: 34px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: var(--plum); margin-bottom: 22px; cursor: default; transition: font-weight .2s; }
+.ab-h { font-size: 30px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: var(--plum); margin-bottom: 22px; cursor: default; transition: font-weight .2s; }
 .ab-h:hover { font-weight: 900; }
 .ab-row { display: grid; grid-template-columns: 170px 1fr; column-gap: 20px; margin-bottom: 24px; }
-.ab-yr { font-size: 18px; font-weight: 700; line-height: 1.35; color: var(--plum); }
+.ab-yr { font-size: 16px; font-weight: 700; line-height: 1.35; color: var(--plum); }
 .ab-entries { display: flex; flex-direction: column; gap: 22px; }
-.ab-entry p { font-size: 21px; font-weight: 400; line-height: 1.3; }
+.ab-entry p { font-size: 19px; font-weight: 400; line-height: 1.3; }
 .ab-entry .b { font-weight: 600; }
 .ab-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
-.ab-list li { position: relative; padding-left: 40px; font-size: 22px; font-weight: 400; line-height: 1.3; }
+.ab-list li { position: relative; padding-left: 40px; font-size: 19px; font-weight: 400; line-height: 1.3; }
 .ab-list li::before { content: '·'; position: absolute; left: 6px; font-weight: 700; }
 .ab-lang li { display: grid; grid-template-columns: 110px auto; }
 .ab-lang b { font-weight: 600; }

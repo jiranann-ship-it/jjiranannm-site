@@ -4,6 +4,7 @@
 .nm { width: 1388px; height: 320px; transform-origin: 0 0; transform: scale(.40274); z-index: 4; }
 .nm > * { position: absolute; }
 .nm-strokes { left: 0; top: 0; width: 1388px; height: 320px; }
+.nm-strokes .nl { position: absolute; display: block; transform-origin: 50% 50%; }
 .nm-abbr { left: 391.5px; top: 31.5px; width: 605.7px; height: 301.7px; opacity: 0; }
 .nd { left: 0; top: 0; width: 57px; height: 57px; border-radius: 50%; transform-origin: 50% 50%; }
 .nd.mint { background: #89dbc0; }
@@ -43,6 +44,7 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
 .header { transition: opacity .6s ease; }
 html.intro-on .header { opacity: 0; pointer-events: none; }
 html.intro-on .later, html.intro-on .hello span, html.intro-on .pc-piece, html.intro-on .lab { opacity: 0; }
+html.pieces-wait .pc-piece, html.pieces-wait .lab { opacity: 0; }
 .later.hit { z-index: 2; }
 .later { transition: opacity .8s ease; }
 .hello span { transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.3,1); }

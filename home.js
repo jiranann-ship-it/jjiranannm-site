@@ -37,6 +37,23 @@
     for (const d of dots) { const a = ABBR[d.dataset.k]; place(d, a[0], a[1], a[2], k); }
   }
 
+
+  // Letters swing into place as the short logo opens out: each starts tipped over / flipped and
+  // rocks upright with a small overshoot, rippling out from the middle.
+  function letterSwing() {
+    const ls = [...nm.querySelectorAll('.nl')];
+    const mid = (ls.length - 1) / 2;
+    ls.forEach((el, i) => {
+      const side = i < mid ? -1 : 1, d = Math.abs(i - mid);
+      el.animate([
+        { transform: `translateY(-26px) rotate(${side * 28}deg) scaleY(-1)`, offset: 0 },
+        { transform: `translateY(6px) rotate(${-side * 10}deg) scaleY(1.06)`, offset: 0.45 },
+        { transform: `translateY(-3px) rotate(${side * 4}deg) scaleY(.98)`, offset: 0.72 },
+        { transform: 'none', offset: 1 },
+      ], { duration: 950, delay: d * 70, easing: 'cubic-bezier(.3,.7,.4,1)', fill: 'backwards' });
+    });
+  }
+
   // Where each circle pops out from: a dot of the name, or one of the round letters, in page units.
   const fromLocal = {
     ...Object.fromEntries(Object.entries(NAME).map(([k, [x, y]]) => [k, [x + 28.5, y + 28.5, 57]])),
@@ -125,6 +142,18 @@
           [{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: delay + dur * 0.8, fill: 'backwards' });
       }
     }
+    root.classList.remove('pieces-wait');
+  }
+  // Circles stay hidden until the visitor scrolls (or clicks / presses a key), then drop in.
+  function burstOnIntent() {
+    root.classList.add('pieces-wait');
+    let fired = false;
+    const go = () => {
+      if (fired) return; fired = true;
+      ['wheel', 'touchmove', 'keydown', 'scroll', 'pointerdown'].forEach(t => window.removeEventListener(t, go));
+      burst();
+    };
+    ['wheel', 'touchmove', 'keydown', 'scroll', 'pointerdown'].forEach(t => window.addEventListener(t, go, { passive: true }));
   }
 
   // A dot hops when the pointer touches it (after the opening has finished).
@@ -140,7 +169,7 @@
   if (root.classList.contains('intro-skip')) {
     nm.style.transform = finalTransform;
     dotsToName();
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) burst();
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) burstOnIntent();
     return;
   }
 
@@ -154,7 +183,7 @@
   nm.style.transform = introTransform();
   site.onFit(keepCentred);
 
-  nm.querySelector('.nm-strokes').style.clipPath = 'inset(0 50% 0 50%)';
+  nm.querySelector('.nm-strokes').style.clipPath = 'inset(-40% 50% -40% 50%)';
   dotsToAbbr(0);
 
   (async function open() {
@@ -170,12 +199,14 @@
     // Open out into the full name.
     nm.classList.remove('popping');
     nm.classList.add('morphing');
-    nm.querySelector('.nm-strokes').style.clipPath = 'inset(0 0 0 0)';
+    nm.querySelector('.nm-strokes').style.clipPath = 'inset(-40% -10% -40% -10%)';
+    letterSwing();
     abbr.style.opacity = '0';
     abbr.style.transform = 'scale(1.06)';
     dotsToName();
-    await sleep(1150);
+    await sleep(1250);
     nm.classList.remove('morphing');
+    nm.querySelector('.nm-strokes').style.clipPath = 'none';
     stage = 'ready';
     if (wantsToGo) settle();
   })();
@@ -183,6 +214,7 @@
   async function settle() {
     if (stage !== 'ready') { wantsToGo = true; return; }
     stage = 'settling';
+    root.classList.add('pieces-wait');
     nm.classList.add('settling');
     nm.style.transform = finalTransform;
     await sleep(380);
