@@ -85,7 +85,7 @@ html.intro-skip .nm-abbr, html.intro-skip .only-abbr { display: none; }
 @keyframes cta-hop { 40% { transform: translateY(-16px) rotate(-6deg); } 70% { transform: translateY(3px); } }
 .cta-lead { margin-top: 22px; font-size: 21px; font-weight: 600; line-height: 1.5; }
 /* Download CV: the textured header pill, in green */
-.cta-cv { position: relative; display: inline-grid; place-items: center; width: 230px; height: 60px; margin-top: 32px; color: #5a1240; font-size: 18px; font-weight: 700; text-decoration: none; transition: transform .25s cubic-bezier(.3,1.8,.5,1); }
+.cta-cv { position: relative; display: inline-grid; place-items: center; width: 230px; height: 60px; margin-top: 32px; color: #fefef2; font-size: 18px; font-weight: 700; text-decoration: none; transition: transform .25s cubic-bezier(.3,1.8,.5,1); }
 .cta-cv .cta-pill { position: absolute; inset: 0; width: 100%; height: 100%; }
 .cta-cv span { position: relative; }
 .cta-cv b { display: inline-block; margin-left: 6px; }
@@ -106,3 +106,20 @@ html.intro-skip .nm-abbr, html.intro-skip .only-abbr { display: none; }
 .cta-form button:hover .cta-dot { transform: scale(1.35) translateX(-6px); }
 .cta-form button:hover span { font-style: italic; }
 .cta-status { grid-column: 1 / -1; min-height: 1.3em; margin-top: -10px; font-size: 15px; font-weight: 600; color: #fefef2; }
+
+/* ---- Contact page: the Let's Connect! block on its own, everything centred ---- */
+.contact-canvas { min-height: 100%; }
+.cta-page { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 56px; min-height: calc(100% - 105px); padding: 60px 0; text-align: center; }
+.cta-page .cta-left { display: flex; flex-direction: column; align-items: center; }
+.cta-page .cta-form { width: 620px; text-align: left; }
+.contact-foot { bottom: 34px; left: 64px !important; width: auto !important; text-align: left !important; }
+
+/* Contact page circles */
+.cp-dots { position: absolute; left: 0; right: 0; top: calc(50% - 430px); height: 900px; z-index: 1; }   /* stays centred with the content however tall the window is */
+.cp-dot { position: absolute; aspect-ratio: 1; translate: var(--dx, 0) var(--dy, 0); rotate: var(--rot, 0deg); transition: translate .5s cubic-bezier(.3,1.7,.5,1), rotate .5s cubic-bezier(.3,1.7,.5,1); }
+.cp-dot:not(.dodge) { --dx: 0px; --dy: 0px; --rot: 0deg; }
+.cp-dot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .3s; }
+.cp-dot .tex { opacity: 0; }
+.cp-dot.dodge .tex { opacity: 1; }
+.cta-page { z-index: 2; pointer-events: none; }
+.cta-page > * { pointer-events: auto; }

@@ -12,9 +12,10 @@
   // ---------- Header (Figma "Header", Final): fixed to the window, scaled like the page ----------
   // Each link shows its coloured pill when hovered or when it is the current page.
   const links = [
-    { key: 'work', label: 'Work', href: 'work.html', center: 555.5 },
-    { key: 'about', label: 'About', href: 'about.html', center: 703.5 },
-    { key: 'contact', label: 'Contact', href: canvas.dataset.contact || 'mailto:tangkwajiranan@gmail.com', center: 862 },
+    // Menu sits on the right (Figma "about me" header).
+    { key: 'work', label: 'Work', href: 'work.html', center: 1150 },
+    { key: 'about', label: 'About', href: 'about.html', center: 1245 },
+    { key: 'contact', label: 'Contact', href: 'contact.html', center: 1349 },
   ];
   const cats = [
     ['all', 'All Work', 'work.html'],

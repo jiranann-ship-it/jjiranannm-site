@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Jiranan Nampaisarn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="home.css">
+  </head>
+<body>
+  <div class="stage" id="stage">
+    <main class="canvas contact-canvas" id="top" data-h="900" data-active="contact">
+      <div class="cta-pink" style="left:0;top:0;width:1440px;height:100%"></div>
+      <!-- Circles from the home page burst out of the middle and settle in a ring around the content (never over the text); they shy away from the pointer. -->
+      <div class="cp-dots" aria-hidden="true">
+        <div class="cp-dot" style="left:201px;top:415px;width:170px;--i:0"><img src="assets/f/l-allwork.png" alt=""><img class="tex" src="assets/f/t-allwork.png" alt=""></div>
+        <div class="cp-dot" style="left:257px;top:290px;width:120px;--i:1"><img src="assets/f/l-ring-mint.png" alt=""><img class="tex" src="assets/f/t-ring-mint.png" alt=""></div>
+        <div class="cp-dot" style="left:390px;top:160px;width:56px;--i:2"><img src="assets/f/l-dot-mint.png" alt=""><img class="tex" src="assets/f/t-dot-mint.png" alt=""></div>
+        <div class="cp-dot" style="left:699px;top:115px;width:42px;--i:3"><img src="assets/f/l-dot-olive.png" alt=""><img class="tex" src="assets/f/t-dot-olive.png" alt=""></div>
+        <div class="cp-dot" style="left:993px;top:125px;width:92px;--i:4"><img src="assets/f/l-ring-cream.png" alt=""><img class="tex" src="assets/f/t-ring-cream.png" alt=""></div>
+        <div class="cp-dot" style="left:1063px;top:327px;width:66px;--i:5"><img src="assets/f/l-dot-mint.png" alt=""><img class="tex" src="assets/f/t-dot-mint.png" alt=""></div>
+        <div class="cp-dot" style="left:1072px;top:430px;width:140px;--i:6"><img src="assets/f/l-semi.png" alt=""></div>
+        <div class="cp-dot" style="left:1067px;top:604px;width:80px;--i:7"><img src="assets/f/l-dot-olive.png" alt=""><img class="tex" src="assets/f/t-dot-olive.png" alt=""></div>
+        <div class="cp-dot" style="left:944px;top:779px;width:64px;--i:8"><img src="assets/f/l-ring-mint.png" alt=""><img class="tex" src="assets/f/t-ring-mint.png" alt=""></div>
+        <div class="cp-dot" style="left:696px;top:776px;width:48px;--i:9"><img src="assets/f/l-dot-olive.png" alt=""><img class="tex" src="assets/f/t-dot-olive.png" alt=""></div>
+        <div class="cp-dot" style="left:404px;top:777px;width:96px;--i:10"><img src="assets/f/l-ring-illus.png" alt=""></div>
+        <div class="cp-dot" style="left:231px;top:586px;width:140px;--i:11"><img src="assets/f/l-arch.png" alt=""></div>
+      </div>
+      <section class="cta cta-page" style="left:0;top:105px;width:1440px" aria-labelledby="cta-title">
+        <div class="cta-left">
+          <h2 id="cta-title" class="cta-title" aria-label="Let’s Connect!"><span style="--i:0">L</span><span style="--i:1">e</span><span style="--i:2">t</span><span style="--i:3">’</span><span style="--i:4">s</span><span style="--i:5">&nbsp;</span><span style="--i:6">C</span><span style="--i:7">o</span><span style="--i:8">n</span><span style="--i:9">n</span><span style="--i:10">e</span><span style="--i:11">c</span><span style="--i:12">t</span><span style="--i:13">!</span></h2>
+          <p class="cta-lead">Open to internships, collaborations and new projects.<br>Have an idea or just want to say hi? I’d love to hear from you.</p>
+          <a class="cta-cv" href="assets/cv/Jiranan-Nampaisarn-CV.pdf" download="Jiranan-Nampaisarn-CV.pdf"><img class="cta-pill" src="assets/pill-cv.svg" alt=""><span>Download CV <b aria-hidden="true">↓</b></span></a>
+        </div>
+        <form class="cta-form" name="contact" method="POST" action="https://formsubmit.co/tangkwajiranan@gmail.com">
+          <input type="hidden" name="_subject" value="New message from jjiranannm.co">
+          <input type="hidden" name="_template" value="table">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <label><span class="sr">Your name</span><input name="name" type="text" autocomplete="name" placeholder="Your name" required></label>
+          <label><span class="sr">Email</span><input name="email" type="email" autocomplete="email" placeholder="Email" required></label>
+          <label class="wide"><span class="sr">Message</span><textarea name="message" rows="1" placeholder="Message" required></textarea></label>
+          <button type="submit"><span>Send message</span><img class="cta-dot" src="assets/pill-send.svg" alt=""></button>
+          <p class="cta-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <p class="foot-copy contact-foot" style="left:0;width:1440px;text-align:center">© 2026 Jiranan Nampaisarn</p>
+    </main>
+  </div>
+  <script src="site.js"></script>
+  <script>
+    // Contact form: delivered by FormSubmit to tangkwajiranan@gmail.com; shows a thank-you without leaving the page.
+    (function () {
+      const f = document.querySelector('.cta-form'), st = f.querySelector('.cta-status');
+      f.addEventListener('submit', async e => {
+        e.preventDefault();
+        st.textContent = 'Sending…';
+        try {
+          const r = await fetch('https://formsubmit.co/ajax/tangkwajiranan@gmail.com', { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(f) });
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok || j.success === 'false' || j.success === false) throw 0;
+          f.reset(); st.textContent = 'Thank you! Your message is on its way.';
+        } catch (_) { st.textContent = 'Sorry, that didn’t go through. Please try again in a moment.'; }
+      });
+    })();
+  </script>
+  <script>
+    // Contact page circles: pop out from the centre, then dodge the pointer.
+    (function () {
+      const dots = [...document.querySelectorAll('.cp-dot')];
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const cx = 720, cy = 470;
+      dots.forEach((d, i) => {
+        const r = d.getBoundingClientRect();
+        const x = parseFloat(d.style.left) + parseFloat(d.style.width) / 2, y = parseFloat(d.style.top) + d.offsetHeight / 2;
+        if (!still) d.animate([
+          { transform: `translate(${cx - x}px, ${cy - y}px) scale(.15)`, opacity: 0 },
+          { opacity: 1, offset: .25 },
+          { transform: 'translate(0, 0) scale(1.12, .9)', offset: .7 },
+          { transform: 'translate(0, -8px) scale(.97, 1.04)', offset: .85 },
+          { transform: 'none', opacity: 1 }
+        ], { duration: 900, delay: i * 35, easing: 'cubic-bezier(.3,.7,.4,1)', fill: 'backwards' });
+        d.addEventListener('pointerenter', e => {
+          const b = d.getBoundingClientRect();
+          let dx = b.left + b.width / 2 - e.clientX, dy = b.top + b.height / 2 - e.clientY;
+          const len = Math.hypot(dx, dy) || 1;
+          d.style.setProperty('--dx', (dx / len * 34).toFixed(1) + 'px');
+          d.style.setProperty('--dy', (dy / len * 34).toFixed(1) + 'px');
+          d.style.setProperty('--rot', (dx > 0 ? 10 : -10) + 'deg');
+          d.classList.add('dodge');
+        });
+        d.addEventListener('pointerleave', () => d.classList.remove('dodge'));
+      });
+    })();
+  </script>
+</body>
+</html>
