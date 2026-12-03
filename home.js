@@ -38,19 +38,18 @@
   }
 
 
-  // Letters swing into place as the short logo opens out: each starts tipped over / flipped and
-  // rocks upright with a small overshoot, rippling out from the middle.
-  function letterSwing() {
-    const ls = [...nm.querySelectorAll('.nl')];
-    const mid = (ls.length - 1) / 2;
-    ls.forEach((el, i) => {
-      const side = i < mid ? -1 : 1, d = Math.abs(i - mid);
-      el.animate([
-        { transform: `translateY(-26px) rotate(${side * 28}deg) scaleY(-1)`, offset: 0 },
-        { transform: `translateY(6px) rotate(${-side * 10}deg) scaleY(1.06)`, offset: 0.45 },
-        { transform: `translateY(-3px) rotate(${side * 4}deg) scaleY(.98)`, offset: 0.72 },
-        { transform: 'none', offset: 1 },
-      ], { duration: 950, delay: d * 70, easing: 'cubic-bezier(.3,.7,.4,1)', fill: 'backwards' });
+  // The short logo is the full name's J, R and final letter packed close together.
+  // Offsets (name units) that move each of those letters from its place in the name to its place in the short logo.
+  const ABBR_S = 0.948;
+  const ABBR_AT = { 0: [385.2, 19.5], 2: [290.2, 19.2], 6: [-382.9, 19.4] };
+  const nls = [...nm.querySelectorAll('.nl')];
+  const growers = nls.filter((_, i) => !(i in ABBR_AT));
+  function lettersToAbbr() {
+    nls.forEach((el, i) => {
+      const o = ABBR_AT[i];
+      el.style.transition = 'none';
+      if (o) { el.style.transform = `translate(${o[0]}px, ${o[1]}px) scale(${ABBR_S})`; el.style.opacity = '0'; }
+      else { el.style.transformOrigin = '50% 100%'; el.style.transform = 'scale(0)'; el.style.opacity = '0'; }
     });
   }
 
@@ -183,30 +182,34 @@
   nm.style.transform = introTransform();
   site.onFit(keepCentred);
 
-  nm.querySelector('.nm-strokes').style.clipPath = 'inset(-40% 50% -40% 50%)';
+  lettersToAbbr();
   dotsToAbbr(0);
 
   (async function open() {
     await Promise.all([...nm.querySelectorAll('img')].map(img => img.decode().catch(() => {})));
     await sleep(250);
-    const abbr = nm.querySelector('.nm-abbr');
-    abbr.style.transition = 'opacity .5s ease';
-    abbr.style.opacity = '1';
+    // 1. The short logo (J, R and the swirl) fades in; its dots pop on one by one.
+    nls.forEach((el, i) => { if (i in ABBR_AT) { el.style.transition = 'opacity .5s ease'; el.style.opacity = '1'; } });
     nm.classList.add('popping');
-    // Dots appear one after another with a small bounce.
     dots.forEach((d, i) => setTimeout(() => { const a = ABBR[d.dataset.k]; place(d, a[0], a[1], a[2], 1); }, 200 + i * 70));
     await sleep(1500);
-    // Open out into the full name.
+    // 2. The three letters drift apart slowly to their places in the full name; the dots travel with them.
     nm.classList.remove('popping');
-    nm.classList.add('morphing');
-    nm.querySelector('.nm-strokes').style.clipPath = 'inset(-40% -10% -40% -10%)';
-    letterSwing();
-    abbr.style.opacity = '0';
-    abbr.style.transform = 'scale(1.06)';
+    const SPREAD = 2000, ease = 'cubic-bezier(.4,.1,.3,1)';
+    nls.forEach((el, i) => { if (i in ABBR_AT) { el.style.transition = `transform ${SPREAD}ms ${ease}`; el.style.transform = 'none'; } });
+    for (const d of dots) d.style.transition = `transform ${SPREAD}ms ${ease}`;
     dotsToName();
-    await sleep(1250);
-    nm.classList.remove('morphing');
-    nm.querySelector('.nm-strokes').style.clipPath = 'none';
+    // 3. As the gap opens, the other letters grow up from the baseline in between, one after another.
+    // Wait until the J has covered about 60% of its way out.
+    const jEl = nls[0], j0 = ABBR_AT[0][0];
+    const t0 = performance.now();
+    while (new DOMMatrix(getComputedStyle(jEl).transform).e > j0 * 0.4 && performance.now() - t0 < SPREAD) await sleep(40);
+    growers.forEach((el, k) => setTimeout(() => {
+      el.style.transition = 'transform .7s cubic-bezier(.34,1.5,.6,1), opacity .25s ease';
+      el.style.transform = 'none'; el.style.opacity = '1';
+    }, k * 160));
+    await sleep(Math.max(0, SPREAD - (performance.now() - t0)) + growers.length * 160 + 500);
+    for (const d of dots) d.style.transition = '';
     stage = 'ready';
     if (wantsToGo) settle();
   })();
