@@ -77,22 +77,32 @@ html.intro-skip .nm-abbr, html.intro-skip .only-abbr { display: none; }
 
 /* ---- Pink band: Let's Connect! ---- */
 .cta-pink { background: #ff9ec1 url(assets/sw/pink-tile.jpg) 0 0 / 600px 150px repeat; }
-.cta { display: grid; grid-template-columns: 1fr 560px; gap: 80px; align-items: start; color: #fefef2; z-index: 2; }
-.cta-title { font-size: 72px; font-weight: 800; line-height: 1; letter-spacing: .01em; color: #7a0060; white-space: nowrap; cursor: default; }
+.cta { display: grid; grid-template-columns: 1fr 560px; gap: 80px; align-items: center; color: #fefef2; z-index: 2; }
+.cta-title { font-size: 72px; font-weight: 800; line-height: 1; letter-spacing: .01em; color: #fefef2; white-space: nowrap; cursor: default; }
 .cta-title span { display: inline-block; transition: transform .35s cubic-bezier(.3,1.8,.5,1), color .2s; }
-.cta-title:hover span { animation: cta-hop .6s calc(var(--i) * .04s) cubic-bezier(.3,.6,.4,1); color: #fefef2; }
+.cta-title:hover span { animation: cta-hop .6s calc(var(--i) * .04s) cubic-bezier(.3,.6,.4,1); color: #7a0060; }
 .cta-title span:hover { transform: translateY(-14px) rotate(-8deg); }
 @keyframes cta-hop { 40% { transform: translateY(-16px) rotate(-6deg); } 70% { transform: translateY(3px); } }
-.cta-lead { margin-top: 22px; font-size: 19px; font-weight: 500; line-height: 1.5; color: #7a0060; }
-.cta-cv { display: inline-flex; gap: 10px; align-items: center; margin-top: 30px; padding: 14px 28px; border-radius: 999px; background: #7a0060; color: #fefef2; font-size: 18px; font-weight: 700; text-decoration: none; transition: transform .25s cubic-bezier(.3,1.8,.5,1), background .2s; }
-.cta-cv:hover { transform: translateY(-3px) rotate(-2deg); background: #9a1079; }
-.cta-cv:hover span { animation: cta-drop .6s ease-in-out infinite; }
+.cta-lead { margin-top: 22px; font-size: 21px; font-weight: 600; line-height: 1.5; }
+/* Download CV: the textured header pill, in green */
+.cta-cv { position: relative; display: inline-grid; place-items: center; width: 230px; height: 60px; margin-top: 32px; color: #5a1240; font-size: 18px; font-weight: 700; text-decoration: none; transition: transform .25s cubic-bezier(.3,1.8,.5,1); }
+.cta-cv .cta-pill { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cta-cv span { position: relative; }
+.cta-cv b { display: inline-block; margin-left: 6px; }
+.cta-cv:hover { transform: translateY(-3px) rotate(-2deg); }
+.cta-cv:hover b { animation: cta-drop .6s ease-in-out infinite; }
 @keyframes cta-drop { 50% { transform: translateY(4px); } }
-.cta-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.cta-form label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700; color: #7a0060; }
+/* Form: underlined fields, like a printed form */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.cta-form { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; row-gap: 26px; }
+.cta-form label { display: block; }
 .cta-form .wide { grid-column: 1 / -1; }
-.cta-form input, .cta-form textarea { font: 500 16px/1.4 'Urbanist', sans-serif; color: #4a1640; padding: 12px 14px; border: 2px solid transparent; border-radius: 14px; background: #fefef2; outline: none; resize: vertical; transition: border-color .2s; }
-.cta-form input:focus, .cta-form textarea:focus { border-color: #7a0060; }
-.cta-form button { grid-column: 1 / -1; justify-self: start; padding: 13px 28px; border: 2px solid #7a0060; border-radius: 999px; background: transparent; color: #7a0060; font: 700 17px 'Urbanist', sans-serif; cursor: pointer; transition: background .2s, color .2s, transform .25s cubic-bezier(.3,1.8,.5,1); }
-.cta-form button:hover { background: #7a0060; color: #fefef2; transform: translateY(-2px); }
-.cta-status { grid-column: 1 / -1; min-height: 1.3em; font-size: 15px; font-weight: 600; color: #7a0060; }
+.cta-form input, .cta-form textarea { width: 100%; padding: 6px 0 10px; border: 0; border-bottom: 1.5px solid rgba(254, 254, 242, .7); border-radius: 0; background: transparent; font: 600 19px/1.4 'Urbanist', sans-serif; color: #fefef2; outline: none; resize: none; transition: border-color .2s; }
+.cta-form textarea { min-height: 40px; field-sizing: content; max-height: 140px; }
+.cta-form ::placeholder { color: rgba(254, 254, 242, .85); }
+.cta-form input:focus, .cta-form textarea:focus { border-bottom-color: #fefef2; }
+.cta-form button { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; margin-top: 8px; padding: 0 0 10px; border: 0; border-bottom: 2px solid #fefef2; background: none; color: #fefef2; font: 600 30px/1.1 'Urbanist', sans-serif; cursor: pointer; text-align: left; }
+.cta-dot { width: 40px; height: 40px; transition: transform .35s cubic-bezier(.3,1.8,.5,1); }
+.cta-form button:hover .cta-dot { transform: scale(1.35) translateX(-6px); }
+.cta-form button:hover span { font-style: italic; }
+.cta-status { grid-column: 1 / -1; min-height: 1.3em; margin-top: -10px; font-size: 15px; font-weight: 600; color: #fefef2; }
