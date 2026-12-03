@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jiranan Nampaisarn — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="home.css">
+  <script>
+    // Decide before first paint whether the opening animation plays (once per visit).
+    (function () {
+      var seen = false;
+      try { seen = sessionStorage.getItem('introSeen') === '1'; } catch (e) {}
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.documentElement.classList.add(seen || reduce ? 'intro-skip' : 'intro-on');
+    })();
+  </script>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <main class="canvas" id="top" data-h="2290">
+
+      <!-- Lower page (Figma Final): textured band with the "Selected Work" wall, plum footer.
+           Exported as one image; each frame is a link. -->
+      <img class="v later" src="assets/sw/lower.jpg?v=3" alt="" style="left:0;top:750px;width:1440px;height:1270px">
+      <!-- Selected Work wall (Figma final): each framed work is its own picture and link, and wiggles under the pointer. -->
+      <div class="sw-piece wiggle later" aria-hidden="true" style="left:366.9px;top:1093px;width:258.7px;height:197.2px"><img src="assets/sw/sign.png" alt=""></div>
+      <a class="sw-piece wiggle later" href="homhom-market.html" aria-label="HomHom Market" style="left:133.6px;top:873px;width:377.6px;height:261px"><img src="assets/sw/homhom.png" alt=""></a>
+      <a class="sw-piece wiggle later" href="poofy-people.html" aria-label="Poofy People" style="left:589.5px;top:831px;width:289.2px;height:201px"><img src="assets/sw/poofy.png" alt=""></a>
+      <a class="sw-piece wiggle later" href="oddly-typed.html" aria-label="Oddly Typed" style="left:942.9px;top:759px;width:439.8px;height:525px"><img src="assets/sw/oddly.png" alt=""></a>
+      <a class="sw-piece wiggle later" href="what-rests-within.html" aria-label="What Rests Within" style="left:680.8px;top:1038px;width:260.6px;height:287.5px"><img src="assets/sw/wrw.png" alt=""></a>
+      <a class="sw-piece wiggle later" href="play-bkk.html" aria-label="PLAY BKK Children’s Play Lab" style="left:53.2px;top:1206px;width:252.1px;height:179px"><img src="assets/sw/play.png" alt=""></a>
+      <a class="sw-piece wiggle later" href="kwan-phayao.html" aria-label="Kwan Phayao" style="left:287.2px;top:1284px;width:503.1px;height:354px"><img src="assets/sw/kwan.png" alt=""></a>
+      <a class="sw-piece wiggle later" href="sud-soi-bangkok-noi.html" aria-label="Sud Soi Bangkok Noi" style="left:964.0px;top:1316px;width:345.9px;height:249.5px"><img src="assets/sw/sudsoi.png" alt=""></a>
+      <!-- Pink band: call to action (CV download + contact form). The pink continues below the exported wall image. -->
+      <div class="later cta-pink" style="left:0;top:2010px;width:1440px;height:290px"></div>
+      <section class="later cta" style="left:92px;top:1770px;width:1250px" aria-labelledby="cta-title">
+        <div class="cta-left">
+          <h2 id="cta-title" class="cta-title" aria-label="Let’s Connect!"><span style="--i:0">L</span><span style="--i:1">e</span><span style="--i:2">t</span><span style="--i:3">’</span><span style="--i:4">s</span><span style="--i:5">&nbsp;</span><span style="--i:6">C</span><span style="--i:7">o</span><span style="--i:8">n</span><span style="--i:9">n</span><span style="--i:10">e</span><span style="--i:11">c</span><span style="--i:12">t</span><span style="--i:13">!</span></h2>
+          <p class="cta-lead">Open to internships, collaborations and new projects.<br>Have an idea or just want to say hi? I’d love to hear from you.</p>
+          <a class="cta-cv" href="assets/cv/Jiranan-Nampaisarn-CV.pdf" download="Jiranan-Nampaisarn-CV.pdf">Download CV <span aria-hidden="true">↓</span></a>
+        </div>
+        <form class="cta-form" name="contact" method="POST" action="https://formsubmit.co/tangkwajiranan@gmail.com">
+          <input type="hidden" name="_subject" value="New message from jjiranannm.co">
+          <input type="hidden" name="_template" value="table">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <label><span>Name</span><input name="name" type="text" autocomplete="name" required></label>
+          <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+          <label class="wide"><span>Message</span><textarea name="message" rows="4" required></textarea></label>
+          <button type="submit">Send message</button>
+          <p class="cta-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <p class="later foot-copy" style="left:0;top:2236px;width:1440px;text-align:center">© 2026 Jiranan Nampaisarn</p>
+
+      <!-- Intro text next to the name: each word turns bold italic on hover -->
+      <div class="hello" id="hello" style="left:814px;top:163px">
+        <p><span>A Bangkok-based communication designer</span><span>with a curiosity for exploring ideas by hand,</span><span>through drawing, making, and playing with</span><span>texture, color, and material.</span></p>
+        <p><span>I enjoy bringing tactile approaches across</span><span>various mediums, from illustration and</span><span>typography to physical objects and</span><span>interactive experiences.</span></p>
+      </div>
+
+      <!-- Row of circles and illustrations (Figma layer order, bottom to top).
+           data-from: which dot of the name it pops out of; illustrations drop in from above. -->
+      <div class="pc-piece dot" data-from="olive461" style="left:553.5px;top:439.5px;width:76.5px;height:79px"><img src="assets/f/l-dot-olive.png" alt=""><img class="tex" src="assets/f/t-dot-olive.png" alt=""></div>
+      <div class="pc-piece dot" data-from="a1" style="left:560.5px;top:512.5px;width:95.5px;height:98px"><img src="assets/f/l-dot-pink.png" alt=""><img class="tex" src="assets/f/t-dot-pink.png" alt=""></div>
+      <div class="pc-piece dot" data-from="a2" style="left:394.5px;top:550.5px;width:199.5px;height:202px"><img src="assets/f/l-ring-mint.png" alt=""><img class="tex" src="assets/f/t-ring-mint.png" alt=""></div>
+      <div class="pc-piece dot" data-from="ring465" style="left:817.5px;top:625.5px;width:119px;height:121.5px"><img src="assets/f/l-ring-cream.png" alt=""><img class="tex" src="assets/f/t-ring-cream.png" alt=""></div>
+
+      <a class="pc-piece illus" href="work.html#installation" aria-label="Installation &amp; Interactive Design" data-label="lab-install" style="left:548px;top:475px;width:339px;height:339px"><img src="assets/f/l-ring-illus.png" alt=""></a>
+      <a class="pc-piece illus" href="work.html#illustration" aria-label="Illustration &amp; Motion" data-label="lab-illus" style="left:957px;top:538px;width:266.5px;height:264px"><img src="assets/f/l-semi.png" alt=""></a>
+      <a class="pc-piece illus" href="work.html#handcraft" aria-label="Handcraft" data-label="lab-hand" style="left:224px;top:246px;width:340.5px;height:334px"><img src="assets/f/l-flower.png" alt=""></a>
+      <a class="pc-piece illus" href="work.html#graphic" aria-label="Graphic Design" data-label="lab-graphic" style="left:1139px;top:592px;width:222px;height:167px"><img src="assets/f/l-arch.png" alt=""></a>
+
+      <div class="pc-piece dot" data-from="mint468" style="left:897px;top:579px;width:72.5px;height:75px"><img src="assets/f/l-dot-mint.png" alt=""><img class="tex" src="assets/f/t-dot-mint.png" alt=""></div>
+      <a class="pc-piece dot allwork" href="work.html" data-from="olive464" data-drop style="left:90.5px;top:434.5px;width:316.5px;height:317.5px"><img src="assets/f/l-allwork.png" alt=""><img class="tex" src="assets/f/t-allwork.png" alt=""><span class="aw-label">All Work</span></a>
+      <div class="pc-piece dot" data-from="ring458" data-drop style="left:1264.5px;top:532.5px;width:79.5px;height:82px"><img src="assets/f/l-dot-pink2.png" alt=""><img class="tex" src="assets/f/t-dot-pink2.png" alt=""></div>
+
+      <!-- Curved category labels: real text on the Figma curves (italic while hovered) -->
+      <svg class="labs" viewBox="0 0 1440 820" width="1440" height="820" style="left:0;top:0" aria-hidden="true">
+        <g class="lab" id="lab-hand"><path id="p-hand" d="M378.5,405.3 A42.7,42.7 0 0 0 437.5,458.3" fill="none"/><text font-size="13"><textPath href="#p-hand" startOffset="14.1" textLength="71.1" lengthAdjust="spacingAndGlyphs">Handcraft</textPath></text></g>
+        <g class="lab" id="lab-install"><path id="p-install" d="M663.0,542.4 A127.2,127.2 0 0 1 832.8,648.5" fill="none"/><text font-size="13"><textPath href="#p-install" startOffset="20.7" textLength="191.3" lengthAdjust="spacingAndGlyphs">Installation &amp; Interactive Design</textPath></text></g>
+        <g class="lab" id="lab-illus"><text font-size="13.5" x="974.2" y="693.9" transform="rotate(-43 974.2 693.9)" textLength="122.9" lengthAdjust="spacingAndGlyphs">Illustration &amp; Motion</text></g>
+        <g class="lab" id="lab-graphic"><text font-size="14" x="1161.0" y="594.6" transform="rotate(8.5 1161.0 594.6)" textLength="93.7" lengthAdjust="spacingAndGlyphs">Graphic Design</text></g>
+      </svg>
+
+      <!-- The name. Local units follow Figma "Frame 18 / Layer_3" (1388 × 320); on the page it is scaled to 559 px wide.
+           The short logo (Frame 17) sits in the same space so it can open out into the full name. -->
+      <h1 class="nm" id="nm" style="left:92px;top:163px" aria-label="Jiranan">
+        <img class="nm-abbr" src="assets/f/intro-abbr.png" alt="">
+        <img class="nm-strokes" src="assets/f/intro-name.png" alt="">
+        <span class="nd mint" data-k="mint452"></span>
+        <span class="nd mint" data-k="mint468"></span>
+        <span class="nd ring" data-k="ring453"></span>
+        <span class="nd olive" data-k="olive464"></span>
+        <span class="nd ring" data-k="ring465"></span>
+        <span class="nd ring" data-k="ring458"></span>
+        <span class="nd olive" data-k="olive461"></span>
+        <span class="nd olive" data-k="olive462"></span>
+        <span class="nd mint only-abbr" data-k="mint420"></span>
+        <span class="nd cream only-abbr" data-k="cream424"></span>
+      </h1>
+    </main>
+  </div>
+  <script src="site.js"></script>
+  <script src="home.js"></script>
+  <script>
+    // Contact form: delivered by FormSubmit to tangkwajiranan@gmail.com; shows a thank-you without leaving the page.
+    (function () {
+      const f = document.querySelector('.cta-form'), st = f.querySelector('.cta-status');
+      f.addEventListener('submit', async e => {
+        e.preventDefault();
+        st.textContent = 'Sending…';
+        try {
+          const r = await fetch('https://formsubmit.co/ajax/tangkwajiranan@gmail.com', { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(f) });
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok || j.success === 'false' || j.success === false) throw 0;
+          f.reset(); st.textContent = 'Thank you! Your message is on its way.';
+        } catch (_) { st.textContent = 'Sorry, that didn’t go through. Please try again in a moment.'; }
+      });
+    })();
+  </script>
+</body>
+</html>

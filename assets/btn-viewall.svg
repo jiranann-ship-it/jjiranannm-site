@@ -1,0 +1,33 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="294.2" height="153.065" viewBox="0 0 294.2 153.065" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Vector" filter="url(#filter0_ng_0_71)">
+<use xlink:href="#stroke0_0_71" fill="#BBFFEA"/>
+<mask id="stroke1_0_71" fill="white">
+<use xlink:href="#stroke0_0_71"/>
+</mask>
+<path d="M10.5538 1.6H283.646C288.591 1.6 292.6 5.72904 292.6 10.8225V142.243C292.6 147.336 288.591 151.465 283.646 151.465H10.5538C5.60877 151.465 1.6 147.336 1.6 142.243V10.8225C1.6 5.72904 5.60877 1.6 10.5538 1.6Z" stroke-width="2" stroke="#6D4F52" mask="url(#stroke1_0_71)"/>
+</g>
+<defs>
+<filter id="filter0_ng_0_71" x="0" y="0" width="294.2" height="153.065" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="2 2" stitchTiles="stitch" numOctaves="3" result="noise" seed="9660" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(0, 0, 0, 0.25)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_0_71">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+<feTurbulence type="fractalNoise" baseFrequency="0.3448275625705719 0.3448275625705719" numOctaves="3" seed="2897" />
+<feDisplacementMap in="effect1_noise_0_71" scale="3.2000000476837158" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect2_texture_0_71">
+<feMergeNode in="displacedImage"/>
+</feMerge>
+</filter>
+<path id="stroke0_0_71" d="M283.646 1.6H10.5538C5.60877 1.6 1.6 5.72904 1.6 10.8225V142.243C1.6 147.336 5.60877 151.465 10.5538 151.465H283.646C288.591 151.465 292.6 147.336 292.6 142.243V10.8225C292.6 5.72904 288.591 1.6 283.646 1.6Z"/>
+</defs>
+</svg>

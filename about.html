@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — Jiranan Nampaisarn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Urbanist:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stage" id="stage">
+    <main class="canvas" id="top" data-h="2337" data-active="about">
+
+      <p class="tag" style="left:0;top:2261px;width:1440px;text-align:center;color:#888">© 2026 Jiranan Nampaisarn</p>
+
+      <!-- About me (Figma "about me"): framed portrait, name, intro; words go bold italic under the pointer like the home page -->
+      <img class="ab-photo" src="assets/ab/portrait.jpg" alt="Portrait of Jiranan Nampaisarn" style="left:92px;top:248px;width:229.1px;height:250.6px">
+      <img class="ab-photo" src="assets/ab/frame.png" alt="" style="left:-7px;top:146px;width:426px;height:467px">
+      <div class="ab-name" style="left:71px;top:546px">
+        <h1>Jiranan<br>Nampaisarn</h1>
+        <p>Communication Design Student</p>
+      </div>
+      <div class="ab-hello" style="left:559px;top:229px;width:705px">
+        <p>A Bangkok-based communication designer with a curiosity for exploring ideas through different forms of design and creative experimentation. I enjoy working across various mediums, from visual communication and typography to hands-on making and interactive experiences.</p>
+        <p>My process often begins with research and observation, allowing ideas to take shape through experimentation, material exploration, and thoughtful design.</p>
+      </div>
+
+      <section class="cv t" style="left:86px;top:913px;width:560px;white-space:normal">
+        <h2>Education</h2>
+        <div class="item"><p class="yr">2024 – Present</p><p class="name">Chulalongkorn University</p>
+          <p class="d">B.F.A., Communication Design</p><p class="d">Department of Industrial Design</p><p class="d">Faculty of Architecture (English Programme)</p></div>
+        <div class="item"><p class="yr">2022 – 2023</p><p class="name">AFS Exchange Student Program</p>
+          <p class="d">Thousand Islands Secondary School (TISS)</p><p class="d">Brockville, Ontario, Canada</p></div>
+        <div class="item"><p class="yr">2020 – 2024</p><p class="name">Triam Udom Suksa School</p>
+          <p class="d">High School Education</p></div>
+      </section>
+
+      <section class="cv t" style="left:776px;top:913px;width:600px;white-space:normal">
+        <h2>Experiences</h2>
+        <div class="item"><p class="yr">2026</p><p class="name">Bangkok Book District / Design Lab × Bookdistrict</p><p class="d">Exhibitor Team Member</p></div>
+        <div class="item"><p class="yr">2026</p><p class="name">The Routes of Roots</p><p class="d">Graphic Designer / Exhibitor</p></div>
+        <div class="item"><p class="yr">2026</p><p class="name">Graphics Unfolded Exhibition</p><p class="d">Installation Team Member</p></div>
+        <div class="item"><p class="yr">2026</p><p class="name">BioRama Exhibition</p><p class="d">Exhibitor</p></div>
+        <div class="item"><p class="yr">2025</p><p class="name">Comm Ba-In Exhibition</p><p class="d">Installation Team Member</p></div>
+        <div class="item"><p class="yr">2024</p><p class="name">CommDe Precourse Exhibition (CommDe Thalujor)</p><p class="d">Space Design Team Member</p></div>
+      </section>
+
+      <section class="cv t" style="left:86px;top:1600px;width:560px">
+        <h2>Skills</h2>
+        <ul><li>Graphic Design</li><li>Information Design</li><li>Typography Design</li><li>Brand Identity</li><li>Visual Storytelling</li><li>Illustration</li><li>Display Design</li><li>Exhibition Design</li><li>Motion Graphics</li></ul>
+      </section>
+
+      <section class="cv t" style="left:776px;top:1600px;width:600px">
+        <h2>Tools</h2>
+        <ul><li>Adobe Illustrator</li><li>Adobe Photoshop</li><li>Adobe InDesign</li><li>Adobe After Effects</li><li>Figma</li><li>Procreate</li><li>Blender</li><li>Nomad Sculpt</li><li>TouchDesigner</li></ul>
+      </section>
+
+    </main>
+  </div>
+  <script src="site.js"></script>
+  <script>
+    // Wrap each word of the intro so it can turn bold italic on its own.
+    for (const p of document.querySelectorAll('.ab-hello p')) p.innerHTML = p.textContent.trim().split(/\s+/).map(w => `<i class="w">${w}</i>`).join(' ');
+  </script>
+</body>
+</html>

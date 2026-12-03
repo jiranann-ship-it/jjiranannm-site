@@ -1,0 +1,98 @@
+/* Landing page (Figma "landing/home page (final)", intro from Frames 17 → 18, hover textures from Frame 19) */
+
+/* ---- The name ---- */
+.nm { width: 1388px; height: 320px; transform-origin: 0 0; transform: scale(.40274); z-index: 4; }
+.nm > * { position: absolute; }
+.nm-strokes { left: 0; top: 0; width: 1388px; height: 320px; }
+.nm-abbr { left: 391.5px; top: 31.5px; width: 605.7px; height: 301.7px; opacity: 0; }
+.nd { left: 0; top: 0; width: 57px; height: 57px; border-radius: 50%; transform-origin: 50% 50%; }
+.nd.mint { background: #89dbc0; }
+.nd.olive { background: #bdaf1b; }
+.nd.cream { background: #f5ffcd; }
+.nd.ring { background: #ff9ec1; border: 7px solid #7a0060; }
+
+/* ---- Intro text: every word turns bold italic under the pointer ---- */
+.hello { width: 620px; font-size: 27px; font-weight: 400; letter-spacing: .04em; line-height: 1.19; color: var(--plum); }
+.hello p + p { margin-top: 1.19em; }
+.hello span { display: block; white-space: nowrap; }
+.hello .w { font-style: normal; transition: font-weight .18s; }
+.hello .w:hover { font-weight: 700; font-style: italic; }
+
+/* ---- Circles and illustrations ---- */
+.pc-piece { display: block; transform-origin: 50% 50%; }
+.pc-piece > img { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform .35s cubic-bezier(.3,1.5,.5,1), opacity .3s; }
+.pc-piece .tex { opacity: 0; }
+.pc-piece.dot:hover .tex { opacity: 1; }
+.pc-piece.dot:hover > img { transform: scale(1.035); }
+.pc-piece.illus:hover > img, .pc-piece.illus:focus-visible > img { transform: scale(1.04) rotate(-2deg); }
+.pc-piece:focus-visible { outline: none; }
+.pc-piece:focus-visible > img:first-child { filter: drop-shadow(0 0 0 #7a0060) drop-shadow(0 0 3px #7a0060); }
+.aw-label { position: absolute; left: 116.5px; top: 144px; font-size: 21px; font-weight: 700; color: #f5ffcd; white-space: nowrap; transition: font-weight .18s; }
+.allwork:hover .aw-label, .allwork:focus-visible .aw-label { font-weight: 800; font-style: italic; text-decoration: underline; text-underline-offset: 4px; }
+.labs { pointer-events: none; z-index: 3; overflow: visible; }
+.lab text { font-family: 'Urbanist', sans-serif; font-weight: 600; fill: #7a0060; transition: fill .2s; }
+.lab.hot text { font-style: italic; fill: #9a1079; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---- Lower page ---- */
+.foot-copy { font-size: 14px; font-weight: 600; color: #fefef2; white-space: nowrap; }
+.zoom-poster { box-shadow: 0 10px 20px -12px rgba(60, 40, 40, .45); transition: transform .3s cubic-bezier(.3,1.4,.5,1), filter .25s !important; }
+.zoom-poster:hover { transform: translateY(-4px) rotate(.6deg); }
+
+/* ---- Opening sequence ---- */
+html.intro-lock, html.intro-lock body { overflow: hidden; }
+.header { transition: opacity .6s ease; }
+html.intro-on .header { opacity: 0; pointer-events: none; }
+html.intro-on .later, html.intro-on .hello span, html.intro-on .pc-piece, html.intro-on .lab { opacity: 0; }
+.later.hit { z-index: 2; }
+.later { transition: opacity .8s ease; }
+.hello span { transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.3,1); }
+html.intro-on .hello span { transform: translateY(14px); }
+html.intro-skip .nm-abbr, html.intro-skip .only-abbr { display: none; }
+
+.nm.morphing .nm-strokes { transition: clip-path 1s cubic-bezier(.65,0,.35,1); }
+.nm.morphing .nm-abbr { transition: opacity .7s ease, transform 1s cubic-bezier(.65,0,.35,1); }
+.nm.morphing .nd { transition: transform 1s cubic-bezier(.34,1.22,.64,1); }
+.nm.popping .nd { transition: transform .55s cubic-bezier(.34,1.45,.64,1); }
+.nm.settling { transition: transform 1.1s cubic-bezier(.65,0,.25,1); }
+
+.scroll-hint {
+  position: fixed; left: 50%; bottom: 7vh; translate: -50% 0; z-index: 30;
+  font: 500 13px/1 'Urbanist', sans-serif; letter-spacing: .25em; text-transform: uppercase; color: var(--muted);
+  opacity: 0; transition: opacity .6s ease; pointer-events: none;
+}
+.scroll-hint.show { opacity: 1; }
+.scroll-hint span { display: inline-block; margin-left: .3em; animation: bob 1.6s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(4px); } }
+.pc-piece[data-drop] { transform-origin: 50% 100%; }   /* squash on the ground when bouncing */
+
+/* ---- Selected Work wall ---- */
+.sw-piece { display: block; }
+.sw-piece img { display: block; width: 100%; height: 100%; }
+.sw-piece.wiggle:hover { position: absolute; }
+.sw-piece:focus-visible { outline: 2px solid var(--plum); outline-offset: 4px; }
+
+/* ---- The name: each dot hops on its own when the pointer touches it ---- */
+@keyframes nd-hop { 0%, 100% { translate: 0 0; } 35% { translate: 0 -70px; } 60% { translate: 0 6px; } 78% { translate: 0 -16px; } }
+.nm .nd.hop { animation: nd-hop .7s cubic-bezier(.3,.6,.4,1); }
+
+/* ---- Pink band: Let's Connect! ---- */
+.cta-pink { background: #ff9ec1 url(assets/sw/pink-tile.jpg) 0 0 / 600px 150px repeat; }
+.cta { display: grid; grid-template-columns: 1fr 560px; gap: 80px; align-items: start; color: #fefef2; z-index: 2; }
+.cta-title { font-size: 72px; font-weight: 800; line-height: 1; letter-spacing: .01em; color: #7a0060; white-space: nowrap; cursor: default; }
+.cta-title span { display: inline-block; transition: transform .35s cubic-bezier(.3,1.8,.5,1), color .2s; }
+.cta-title:hover span { animation: cta-hop .6s calc(var(--i) * .04s) cubic-bezier(.3,.6,.4,1); color: #fefef2; }
+.cta-title span:hover { transform: translateY(-14px) rotate(-8deg); }
+@keyframes cta-hop { 40% { transform: translateY(-16px) rotate(-6deg); } 70% { transform: translateY(3px); } }
+.cta-lead { margin-top: 22px; font-size: 19px; font-weight: 500; line-height: 1.5; color: #7a0060; }
+.cta-cv { display: inline-flex; gap: 10px; align-items: center; margin-top: 30px; padding: 14px 28px; border-radius: 999px; background: #7a0060; color: #fefef2; font-size: 18px; font-weight: 700; text-decoration: none; transition: transform .25s cubic-bezier(.3,1.8,.5,1), background .2s; }
+.cta-cv:hover { transform: translateY(-3px) rotate(-2deg); background: #9a1079; }
+.cta-cv:hover span { animation: cta-drop .6s ease-in-out infinite; }
+@keyframes cta-drop { 50% { transform: translateY(4px); } }
+.cta-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.cta-form label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700; color: #7a0060; }
+.cta-form .wide { grid-column: 1 / -1; }
+.cta-form input, .cta-form textarea { font: 500 16px/1.4 'Urbanist', sans-serif; color: #4a1640; padding: 12px 14px; border: 2px solid transparent; border-radius: 14px; background: #fefef2; outline: none; resize: vertical; transition: border-color .2s; }
+.cta-form input:focus, .cta-form textarea:focus { border-color: #7a0060; }
+.cta-form button { grid-column: 1 / -1; justify-self: start; padding: 13px 28px; border: 2px solid #7a0060; border-radius: 999px; background: transparent; color: #7a0060; font: 700 17px 'Urbanist', sans-serif; cursor: pointer; transition: background .2s, color .2s, transform .25s cubic-bezier(.3,1.8,.5,1); }
+.cta-form button:hover { background: #7a0060; color: #fefef2; transform: translateY(-2px); }
+.cta-status { grid-column: 1 / -1; min-height: 1.3em; font-size: 15px; font-weight: 600; color: #7a0060; }
