@@ -6,18 +6,20 @@
   <title>About — Jiranan Nampaisarn</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Urbanist:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="stage" id="stage">
-    <main class="canvas" id="top" data-h="2337" data-active="about">
+    <main class="canvas" id="top" data-h="2080" data-active="about">
 
-      <p class="tag" style="left:0;top:2261px;width:1440px;text-align:center;color:#888">© 2026 Jiranan Nampaisarn</p>
+      <p class="tag" style="left:0;top:2010px;width:1440px;text-align:center;color:#888">© 2026 Jiranan Nampaisarn</p>
 
       <!-- About me (Figma "about me"): framed portrait, name, intro; words go bold italic under the pointer like the home page -->
-      <img class="ab-photo" src="assets/ab/portrait.jpg" alt="Portrait of Jiranan Nampaisarn" style="left:92px;top:248px;width:229.1px;height:250.6px">
-      <img class="ab-photo" src="assets/ab/frame.png" alt="" style="left:-7px;top:146px;width:426px;height:467px">
+      <div class="ab-pic wiggle" style="left:-7px;top:146px;width:426px;height:467px">
+        <img class="ab-photo" src="assets/ab/portrait.jpg" alt="Portrait of Jiranan Nampaisarn" style="left:99px;top:102px;width:229.1px;height:250.6px">
+        <img class="ab-photo" src="assets/ab/frame.png" alt="" style="left:0;top:0;width:426px;height:467px">
+      </div>
       <div class="ab-name" style="left:71px;top:546px">
         <h1>Jiranan<br>Nampaisarn</h1>
         <p>Communication Design Student</p>
@@ -27,35 +29,31 @@
         <p>My process often begins with research and observation, allowing ideas to take shape through experimentation, material exploration, and thoughtful design.</p>
       </div>
 
-      <section class="cv t" style="left:86px;top:913px;width:560px;white-space:normal">
-        <h2>Education</h2>
-        <div class="item"><p class="yr">2024 – Present</p><p class="name">Chulalongkorn University</p>
-          <p class="d">B.F.A., Communication Design</p><p class="d">Department of Industrial Design</p><p class="d">Faculty of Architecture (English Programme)</p></div>
-        <div class="item"><p class="yr">2022 – 2023</p><p class="name">AFS Exchange Student Program</p>
-          <p class="d">Thousand Islands Secondary School (TISS)</p><p class="d">Brockville, Ontario, Canada</p></div>
-        <div class="item"><p class="yr">2020 – 2024</p><p class="name">Triam Udom Suksa School</p>
-          <p class="d">High School Education</p></div>
-      </section>
-
-      <section class="cv t" style="left:776px;top:913px;width:600px;white-space:normal">
-        <h2>Experiences</h2>
-        <div class="item"><p class="yr">2026</p><p class="name">Bangkok Book District / Design Lab × Bookdistrict</p><p class="d">Exhibitor Team Member</p></div>
-        <div class="item"><p class="yr">2026</p><p class="name">The Routes of Roots</p><p class="d">Graphic Designer / Exhibitor</p></div>
-        <div class="item"><p class="yr">2026</p><p class="name">Graphics Unfolded Exhibition</p><p class="d">Installation Team Member</p></div>
-        <div class="item"><p class="yr">2026</p><p class="name">BioRama Exhibition</p><p class="d">Exhibitor</p></div>
-        <div class="item"><p class="yr">2025</p><p class="name">Comm Ba-In Exhibition</p><p class="d">Installation Team Member</p></div>
-        <div class="item"><p class="yr">2024</p><p class="name">CommDe Precourse Exhibition (CommDe Thalujor)</p><p class="d">Space Design Team Member</p></div>
-      </section>
-
-      <section class="cv t" style="left:86px;top:1600px;width:560px">
-        <h2>Skills</h2>
-        <ul><li>Graphic Design</li><li>Information Design</li><li>Typography Design</li><li>Brand Identity</li><li>Visual Storytelling</li><li>Illustration</li><li>Display Design</li><li>Exhibition Design</li><li>Motion Graphics</li></ul>
-      </section>
-
-      <section class="cv t" style="left:776px;top:1600px;width:600px">
-        <h2>Tools</h2>
-        <ul><li>Adobe Illustrator</li><li>Adobe Photoshop</li><li>Adobe InDesign</li><li>Adobe After Effects</li><li>Figma</li><li>Procreate</li><li>Blender</li><li>Nomad Sculpt</li><li>TouchDesigner</li></ul>
-      </section>
+      <div class="ab-cv" style="left:86px;top:860px;width:1290px">
+        <div class="ab-col">
+          <section><h2 class="ab-h">Education</h2>
+          <div class="ab-row"><p class="ab-yr">2024 - Present</p><div class="ab-entries"><div class="ab-entry"><p class="n">Chulalongkorn University</p><p class="d">B.F.A., Communication Design</p><p class="d">Department of Industrial Design</p><p class="d">Faculty of Architecture (English Programme)</p></div></div></div>
+          <div class="ab-row"><p class="ab-yr">2020 - 2024</p><div class="ab-entries"><div class="ab-entry"><p class="n">Triam Udom Suksa School</p><p class="d">High School Education</p></div></div></div>
+          <div class="ab-row"><p class="ab-yr">2022 - 2023</p><div class="ab-entries"><div class="ab-entry"><p class="n">AFS Exchange Student Program</p><p class="d">Thousand Islands Secondary School (TISS)</p><p class="d">Brockville, Ontario, Canada</p></div></div></div>
+          </section>
+          <section><h2 class="ab-h">Experiences</h2>
+          <div class="ab-row"><p class="ab-yr">2026</p><div class="ab-entries"><div class="ab-entry"><p class="n b">Bangkok Book District / Design Lab × Bookdistrict</p><p class="d">Exhibitor Team Member</p></div><div class="ab-entry"><p class="n b">The Routes of Roots</p><p class="d">Graphic Designer / Exhibitor</p></div><div class="ab-entry"><p class="n b">Graphics Unfolded Exhibition</p><p class="d">Installation Team Member</p></div><div class="ab-entry"><p class="n b">BioRama Exhibition</p><p class="d">Exhibitor</p></div><div class="ab-entry"><p class="n b">Bright Hair Studio Thai Logo Design Contest</p><p class="d">Winner (1st place)</p></div></div></div>
+          <div class="ab-row"><p class="ab-yr">2025</p><div class="ab-entries"><div class="ab-entry"><p class="n b">Comm Ba-In Exhibition</p><p class="d">Installation Team Member</p></div></div></div>
+          <div class="ab-row"><p class="ab-yr">2024</p><div class="ab-entries"><div class="ab-entry"><p class="n b">CommDe Precourse Exhibition (<span class="thai">คอมดีทะลุจอ</span>)</p><p class="d">Space Design Team Member</p></div></div></div>
+          </section>
+        </div>
+        <div class="ab-col">
+          <section><h2 class="ab-h">Tools</h2>
+          <ul class="ab-list"><li>Adobe Illustrator</li><li>Adobe Photoshop</li><li>Adobe InDesign</li><li>Adobe After Effects</li><li>Figma</li><li>Procreate</li><li>Blender</li><li>Nomad Sculpt</li><li>TouchDesigner</li></ul>
+          </section>
+          <section><h2 class="ab-h">Skills</h2>
+          <ul class="ab-list"><li>Graphic Design</li><li>Typography Design</li><li>Brand Identity</li><li>Visual Storytelling</li><li>Illustration</li><li>Display Design</li><li>Exhibition Design</li><li>Motion Graphics</li></ul>
+          </section>
+          <section><h2 class="ab-h">Languages</h2>
+          <ul class="ab-list ab-lang"><li><b>Thai</b><span>Native</span></li><li><b>English</b><span>Advanced</span></li></ul>
+          </section>
+        </div>
+      </div>
 
     </main>
   </div>
