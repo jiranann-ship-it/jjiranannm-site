@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="home.css?v=13">
   <script>
     // Decide before first paint whether the opening animation plays (once per visit).
     (function () {
@@ -21,26 +21,32 @@
 </head>
 <body>
   <div class="stage" id="stage">
-    <main class="canvas" id="top" data-h="2290">
+    <main class="canvas" id="top" data-h="2290" data-mw="860" data-mh="4000">
 
       <!-- Lower page (Figma Final): textured band with the "Selected Work" wall, plum footer.
            Exported as one image; each frame is a link. -->
       <img class="v later" src="assets/sw/lower.jpg?v=3" alt="" style="left:0;top:750px;width:1440px;height:1270px">
-      <!-- Selected Work wall (Figma final): each framed work is its own picture and link, and wiggles under the pointer. -->
-      <div class="sw-piece wiggle later" aria-hidden="true" style="left:366.9px;top:1093px;width:258.7px;height:197.2px"><img src="assets/sw/sign.png" alt=""></div>
-      <a class="sw-piece wiggle later" href="homhom-market.html" aria-label="HomHom Market" style="left:133.6px;top:873px;width:377.6px;height:261px"><img src="assets/sw/homhom.png" alt=""></a>
-      <a class="sw-piece wiggle later" href="poofy-people.html" aria-label="Poofy People" style="left:589.5px;top:831px;width:289.2px;height:201px"><img src="assets/sw/poofy.png" alt=""></a>
-      <a class="sw-piece wiggle later" href="oddly-typed.html" aria-label="Oddly Typed" style="left:942.9px;top:759px;width:439.8px;height:525px"><img src="assets/sw/oddly.png" alt=""></a>
-      <a class="sw-piece wiggle later" href="what-rests-within.html" aria-label="What Rests Within" style="left:680.8px;top:1038px;width:260.6px;height:287.5px"><img src="assets/sw/wrw.png" alt=""></a>
-      <a class="sw-piece wiggle later" href="play-bkk.html" aria-label="PLAY BKK Children’s Play Lab" style="left:53.2px;top:1206px;width:252.1px;height:179px"><img src="assets/sw/play.png" alt=""></a>
-      <a class="sw-piece wiggle later" href="kwan-phayao.html" aria-label="Kwan Phayao" style="left:287.2px;top:1284px;width:503.1px;height:354px"><img src="assets/sw/kwan.png" alt=""></a>
-      <a class="sw-piece wiggle later" href="sud-soi-bangkok-noi.html" aria-label="Sud Soi Bangkok Noi" style="left:964.0px;top:1316px;width:345.9px;height:249.5px"><img src="assets/sw/sudsoi.png" alt=""></a>
+      <!-- Selected Work wall: each framed work is its own picture and link. Under the pointer it wiggles, its title pops up,
+           and some swap the picture inside the frame. -->
+      <div class="sw-piece wiggle later" aria-hidden="true" style="left:367.4px;top:1175.7px;width:223.1px;height:114.8px"><img src="assets/sw/sign.png?v=2" alt=""></div>
+      <a class="sw-piece wiggle later" href="homhom-market.html" aria-label="HomHom Market" style="left:110px;top:800px;width:413px;height:300px"><img src="assets/sw/homhom.png?v=2" alt=""><span class="sw-tip" style="left:-20px;top:268px"><b>HomHom Market</b> <i>2026</i></span></a>
+      <a class="sw-piece wiggle later" href="poofy-people.html" aria-label="Poofy People" style="left:575px;top:830px;width:338px;height:180px"><img src="assets/sw/poofy.png?v=2" alt=""><span class="sw-tip" style="left:-30px;top:-24px"><b>Poofy People</b> <i>2026</i></span></a>
+      <a class="sw-piece wiggle later" href="oddly-typed.html" aria-label="Oddly Typed" style="left:985px;top:790px;width:308px;height:482px"><img src="assets/sw/oddly.png?v=2" alt=""><span class="sw-alt" style="left:6.24%;top:14.82%;width:85.19%;height:68.24%"><img src="assets/ot/poster-back.jpg" alt="" loading="lazy"></span><span class="sw-tip" style="left:250px;top:200px"><b>Oddly Typed</b> <i>2026</i></span></a>
+      <a class="sw-piece wiggle later" href="what-rests-within.html" aria-label="What Rests Within" style="left:620px;top:1040px;width:311px;height:344px"><img src="assets/sw/wrw.png?v=2" alt=""><span class="sw-alt" style="left:9.06%;top:19.86%;width:81.50%;height:67.60%"><img src="assets/f/wr-night1.jpg" alt="" loading="lazy"></span><span class="sw-tip" style="right:calc(100% - 40px);top:285px"><b>What Rests Within</b> <i>2026</i></span></a>
+      <a class="sw-piece wiggle later" href="play-bkk.html" aria-label="PLAY BKK Children’s Play Lab" style="left:80px;top:1165px;width:277px;height:173px"><img src="assets/sw/play.png?v=2" alt=""><span class="sw-tip" style="left:-15px;top:-30px"><b>PLAY BKK Children’s Play Lab</b> <i>2025</i></span></a>
+      <a class="sw-piece wiggle later" href="kwan-phayao.html" aria-label="Kwan Phayao" style="left:300px;top:1395px;width:361px;height:275px"><img src="assets/sw/kwan.png?v=2" alt=""><span class="sw-alt" style="left:6.15%;top:14.81%;width:86.21%;height:74.95%"><img src="assets/f/kp-poster1.jpg" alt="" loading="lazy"></span><span class="sw-tip" style="right:calc(100% - 30px);top:40px"><b>Kwan Phayao</b> <i>2026</i></span></a>
+      <a class="sw-piece wiggle later" href="sud-soi-bangkok-noi.html" aria-label="Sud Soi Bangkok Noi" style="left:935px;top:1330px;width:413px;height:299px"><img src="assets/sw/sudsoi.png?v=2" alt=""><span class="sw-alt" style="left:10.30%;top:17.43%;width:77.21%;height:64.93%"><img src="assets/ss/f1.jpg" alt="" loading="lazy"></span><span class="sw-tip" style="left:200px;top:272px"><b>Sud Soi Bangkok Noi</b> <i>2026</i></span></a>
       <!-- Pink band: call to action (CV download + contact form). The pink continues below the exported wall image. -->
       <div class="later cta-pink" style="left:0;top:2010px;width:1440px;height:290px"></div>
       <section class="later cta" style="left:92px;top:1773px;width:1250px;height:380px" aria-labelledby="cta-title">
         <div class="cta-left">
           <h2 id="cta-title" class="cta-title" aria-label="Let’s Connect!"><span style="--i:0">L</span><span style="--i:1">e</span><span style="--i:2">t</span><span style="--i:3">’</span><span style="--i:4">s</span><span style="--i:5">&nbsp;</span><span style="--i:6">C</span><span style="--i:7">o</span><span style="--i:8">n</span><span style="--i:9">n</span><span style="--i:10">e</span><span style="--i:11">c</span><span style="--i:12">t</span><span style="--i:13">!</span></h2>
-          <p class="cta-lead">Open to internships, collaborations and new projects.<br>Have an idea or just want to say hi? I’d love to hear from you.</p>
+          <dl class="cta-info">
+            <div><dt>Based in</dt><dd>/ BKK, TH</dd></div>
+            <div><dt>IG</dt><dd>/ <a href="https://www.instagram.com/somyo.0/" target="_blank" rel="noopener">somyo.0</a></dd></div>
+            <div><dt>Tel</dt><dd>/ <a href="tel:+66903274095">+66 90 327 4095</a></dd></div>
+            <div><dt>Email</dt><dd>/ <a href="mailto:tangkwajiranan@gmail.com">tangkwajiranan@gmail.com</a></dd></div>
+          </dl>
           <a class="cta-cv" href="assets/cv/Jiranan-Nampaisarn-CV.pdf" download="Jiranan-Nampaisarn-CV.pdf"><img class="cta-pill" src="assets/pill-cv.svg" alt=""><span>Download CV <b aria-hidden="true">↓</b></span></a>
         </div>
         <form class="cta-form" name="contact" method="POST" action="https://formsubmit.co/tangkwajiranan@gmail.com">
@@ -104,8 +110,8 @@
       </h1>
     </main>
   </div>
-  <script src="site.js"></script>
-  <script src="home.js?v=8"></script>
+  <script src="site.js?v=12"></script>
+  <script src="home.js?v=12"></script>
   <script>
     // Contact form: delivered by FormSubmit to tangkwajiranan@gmail.com; shows a thank-you without leaving the page.
     (function () {

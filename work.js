@@ -1,7 +1,7 @@
 // All Work page: pinned sidebar, category filter, and the falling-symbol pile.
 (function () {
   const DESIGN_W = 1440;
-  const FULL_H = 3510;
+  const FULL_H = 3450;
   const SIDE_W = 450;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -17,10 +17,10 @@
 
   // Where each symbol pops out from (centre of its little icon in the sidebar)
   const ORIGIN = {
-    handcraft: { x: 73.6, y: 263.6 },
-    illustration: { x: 94.6, y: 298.4 },
-    installation: { x: 81, y: 330.3 },
-    graphic: { x: 86.5, y: 373.8 },
+    handcraft: { x: 73.6, y: 203.6 },
+    illustration: { x: 94.6, y: 238.4 },
+    installation: { x: 81, y: 270.3 },
+    graphic: { x: 86.5, y: 313.8 },
   };
 
   const side = document.getElementById('side');
@@ -37,8 +37,26 @@
     h: parseFloat(el.style.height),
   }));
 
+  // Phones: the sidebar becomes a row of category chips above the projects; no falling symbols.
+  const FLOW = site.flow;
+  if (FLOW) {
+    const canvas = document.querySelector('.canvas');
+    canvas.prepend(side);
+    canvas.append(foot);
+    const fitBoxes = () => {
+      const room = canvas.clientWidth - 40;
+      for (const p of projs) p.el.style.zoom = Math.min(1, room / p.w).toFixed(4);
+    };
+    fitBoxes();
+    window.addEventListener('resize', fitBoxes);
+    // Same reading order as the two desktop columns: top to bottom.
+    [...projs].sort((a, b) => a.y - b.y || a.x - b.x).forEach((p, i) => { p.el.style.order = i + 1; });
+    foot.style.order = 999;
+  }
+
   let scale = 1, viewH = 1000;
   function fitSide({ scale: s, left }) {
+    if (FLOW) return;
     scale = s;
     viewH = window.innerHeight / s;
     side.style.height = viewH + 'px';
@@ -55,6 +73,10 @@
 
   // ---------- Filtering ----------
   function layout(cat) {
+    if (FLOW) {
+      for (const p of projs) p.el.classList.toggle('is-hidden', cat !== 'all' && p.cat !== cat);
+      return;
+    }
     if (cat === 'all') {
       for (const p of projs) {
         p.el.classList.remove('is-hidden');
@@ -67,7 +89,7 @@
     // Greedy two-column packing: each project goes to the left or right edge,
     // whichever lets it sit highest without overlapping what is already placed.
     const placed = [];
-    const GAP_X = 20, GAP_Y = 60, LEFT = 476, RIGHT = 1376, TOP = 183;
+    const GAP_X = 20, GAP_Y = 60, LEFT = 476, RIGHT = 1376, TOP = 123;
     const items = projs.filter(p => p.cat === cat).sort((a, b) => a.y - b.y || a.x - b.x);
     let lastSide = 1;
     for (const p of items) {
@@ -248,6 +270,7 @@
   // Filter straight away; the falling symbols join in once loaded.
   select(location.hash.slice(1) || 'all', { fromLoad: true });
   const start = () => {
+    if (FLOW) return;
     symbolsReady = true;
     if (pendingBurst) burst(pendingBurst);
     requestAnimationFrame(draw);

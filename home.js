@@ -7,7 +7,54 @@
   const root = document.documentElement;
   const nm = document.getElementById('nm');
   const S = 559 / 1388;               // name scale on the page
-  const NAME_X = 92, NAME_Y = 163;    // name position on the page
+  let NAME_X = 92, NAME_Y = 163;      // name position on the page
+
+  // ---------- Phones: rearrange the 1440-wide artwork into an 860-wide column ----------
+  if (site.mobile) {
+    NAME_X = 150; NAME_Y = 150;
+    nm.style.left = NAME_X + 'px'; nm.style.top = NAME_Y + 'px';
+    const set = (el, l, t, w) => { el.style.left = l + 'px'; el.style.top = t + 'px'; if (w) el.style.width = w + 'px'; };
+    set(document.getElementById('hello'), 62, 330);
+    // The row of circles splits in two: the left half, then the right half below it.
+    const A = [-58.5, 454], B = [-659, 718];
+    const right = new Set(['l-ring-cream', 'l-dot-mint', 'l-semi', 'l-arch', 'l-dot-pink2']);
+    for (const p of document.querySelectorAll('.pc-piece')) {
+      const name = p.querySelector('img').getAttribute('src').split('/').pop().replace('.png', '');
+      const [dx, dy] = right.has(name) ? B : A;
+      set(p, parseFloat(p.style.left) + dx, parseFloat(p.style.top) + dy);
+    }
+    const labs = document.querySelector('.labs');
+    labs.setAttribute('viewBox', '0 0 860 1600'); labs.setAttribute('width', 860); labs.setAttribute('height', 1600);
+    const labShift = { 'lab-hand': A, 'lab-install': A, 'lab-illus': B, 'lab-graphic': B };
+    for (const [id, [dx, dy]] of Object.entries(labShift)) document.getElementById(id).setAttribute('transform', `translate(${dx} ${dy})`);
+    // Selected Work wall: framed works in a loose two-column collage on the textured band.
+    const WALL = 1580;
+    const v = document.querySelector('.v.later');
+    set(v, 0, WALL - 30, 860); v.style.height = '2400px'; v.style.clipPath = 'inset(30px 0 0 0)';
+    const wall = {
+      'sign.png': [60, 30, 260], 'homhom.png': [450, 20, 370], 'oddly.png': [60, 230, 330],
+      'poofy.png': [450, 420, 360], 'wrw.png': [470, 720, 320], 'kwan.png': [40, 880, 380],
+      'play.png': [470, 1210, 330], 'sudsoi.png': [40, 1300, 390],
+    };
+    for (const el of document.querySelectorAll('.sw-piece')) {
+      const [l, t, w] = wall[el.querySelector('img').getAttribute('src').split('/').pop().split('?')[0]];
+      set(el, l, WALL + t, w);
+    }
+    const PINK = WALL + 1720;
+    set(document.querySelector('.cta'), 56, PINK + 70, 748);
+    set(document.querySelector('.cta-pink'), 0, PINK, 860);
+    document.querySelector('.cta-pink').style.height = '1500px';
+    set(document.querySelector('.foot-copy'), 0, 0, 860);
+    const fitEnd = () => {
+      const cta = document.querySelector('.cta');
+      const end = cta.offsetTop + cta.offsetHeight;
+      document.querySelector('.foot-copy').style.top = end + 70 + 'px';
+      document.querySelector('.cta-pink').style.height = end + 150 - PINK + 'px';
+      site.setHeight(end + 150);
+    };
+    fitEnd();
+    if (document.fonts) document.fonts.ready.then(fitEnd);
+  }
 
   // Dot positions in the name's own units (Figma Frame 18 / Layer_3), size 57.
   const NAME = {

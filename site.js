@@ -4,7 +4,15 @@
 (function () {
   const stage = document.getElementById('stage');
   const canvas = stage.querySelector('.canvas');
-  let H = Number(canvas.dataset.h) || 1000;
+  // Phones: pages either flow at real size ("flow"), or, when the canvas gives data-mw,
+  // keep a narrower artwork canvas scaled to the screen (the home page).
+  const MOBILE = window.innerWidth < 768;
+  const root = document.documentElement;
+  const DW = MOBILE && canvas.dataset.mw ? Number(canvas.dataset.mw) : 1440;
+  const FLOW = MOBILE && !canvas.dataset.mw;
+  if (MOBILE) root.classList.add('mob', FLOW ? 'mob-flow' : 'mob-art');
+  if (MOBILE) stage.style.setProperty('--W', DW + 'px');
+  let H = Number((MOBILE && canvas.dataset.mh) || canvas.dataset.h) || 1000;
   const active = canvas.dataset.active || '';
   canvas.style.height = H + 'px';
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -64,6 +72,8 @@
   const site = {
     scale: 1,
     left: 0, // viewport x of the design's left edge
+    mobile: MOBILE,
+    flow: FLOW,
     header,
     setHeight(h) { H = h; fit(); },
     onFit(fn) { listeners.push(fn); fn(site); },
@@ -72,11 +82,22 @@
   window.site = site;
 
   function fit() {
-    const s = Math.min(window.innerWidth / 1440, 1.5);
+    if (MOBILE) {
+      // Wide media inside project sections is designed 1302 px wide; shrink it to the column.
+      root.style.setProperty('--mz', ((stage.clientWidth - 40) / 1302).toFixed(4));
+      header.style.transform = '';
+    }
+    if (FLOW) {
+      site.scale = 1; site.left = 0;
+      canvas.style.height = ''; stage.style.height = '';
+      listeners.forEach(fn => fn(site));
+      return;
+    }
+    const s = Math.min(window.innerWidth / DW, 1.5);
     site.scale = s;
-    site.left = (stage.clientWidth - 1440 * s) / 2;
+    site.left = (stage.clientWidth - DW * s) / 2;
     stage.style.setProperty('--s', s);
-    header.style.transform = `translateX(${site.left}px) scale(${s})`;
+    if (!MOBILE) header.style.transform = `translateX(${site.left}px) scale(${s})`;
     // Never shorter than the window, so a page's footer sits at the bottom of the screen.
     const h = Math.max(H, window.innerHeight / s);
     canvas.style.height = h + 'px';
@@ -84,11 +105,14 @@
     listeners.forEach(fn => fn(site));
   }
   fit();
-  window.addEventListener('resize', fit);
+  window.addEventListener('resize', () => {
+    // Crossing between phone and desktop layouts needs a fresh page.
+    if ((window.innerWidth < 768) !== MOBILE) location.reload(); else fit();
+  });
 
   // Project pages: canvas height follows the content (text wraps, images load).
   const pj = canvas.querySelector('.pj');
-  if (canvas.hasAttribute('data-auto') && pj) {
+  if (canvas.hasAttribute('data-auto') && pj && !FLOW) {
     const measure = () => {
       const h = pj.offsetTop + pj.offsetHeight + 40;
       if (Math.abs(h - H) > 1) site.setHeight(h);
@@ -160,8 +184,8 @@
       if (moving) requestAnimationFrame(step); else running = false;
     };
     box.addEventListener('pointermove', e => {
-      const b = box.getBoundingClientRect();
-      aim((e.clientX - b.left) / site.scale, (e.clientY - b.top) / site.scale);
+      const b = box.getBoundingClientRect(), k = b.width / box.offsetWidth || 1;
+      aim((e.clientX - b.left) / k, (e.clientY - b.top) / k);
     });
     box.addEventListener('pointerleave', () => aim(-1e5, -1e5));
   }
@@ -316,6 +340,7 @@
   const room = () => Math.max(380, window.innerHeight / site.scale - 150);
   const ratio = el => { const i = el.tagName === 'IMG' ? el : el.querySelector('img'); return i && i.naturalWidth ? i.naturalWidth / i.naturalHeight : 0; };
   function fitWhole() {
+    if (MOBILE) return;   // phones scroll through pieces at the column width
     const fh = room();
     // Rows of images that share one height (posters side by side): shrink the row so its height fits.
     for (const pair of document.querySelectorAll('.pj-pair')) {

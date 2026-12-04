@@ -13,7 +13,7 @@
 .nd.ring { background: #ff9ec1; border: 7px solid #7a0060; }
 
 /* ---- Intro text: every word turns bold italic under the pointer ---- */
-.hello { width: 620px; font-size: 27px; font-weight: 400; letter-spacing: .04em; line-height: 1.19; color: var(--plum); }
+.hello { width: 620px; font-size: 24px; font-weight: 400; letter-spacing: .04em; line-height: 1.19; color: var(--plum); }
 .hello p + p { margin-top: 1.19em; }
 .hello span { display: block; white-space: nowrap; }
 .hello .w { font-style: normal; transition: font-weight .18s; }
@@ -69,7 +69,23 @@ html.intro-skip .nm-abbr, html.intro-skip .only-abbr { display: none; }
 
 /* ---- Selected Work wall ---- */
 .sw-piece { display: block; }
-.sw-piece img { display: block; width: 100%; height: 100%; }
+.sw-piece > img { display: block; width: 100%; height: 100%; }
+.sw-piece:hover, .sw-piece:focus-visible { z-index: 5; }
+/* A second picture inside the frame fades in under the pointer */
+.sw-alt { position: absolute; overflow: hidden; opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+.sw-alt img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sw-piece:hover .sw-alt, .sw-piece:focus-visible .sw-alt { opacity: 1; }
+/* Title pill: one line, beside the work (overlapping it a little), like the menu pills: white, light texture, rough outline */
+.sw-tip { position: absolute; display: inline-flex; align-items: baseline; gap: 10px; padding: 7px 18px 8px; border-radius: 99px; white-space: nowrap; pointer-events: none; color: var(--plum);
+  background-color: #fffef8;
+  background-image: radial-gradient(circle at 20% 30%, rgba(189,175,27,.18) 0 1.2px, transparent 1.6px), radial-gradient(circle at 70% 60%, rgba(255,158,193,.22) 0 1.3px, transparent 1.7px), radial-gradient(circle at 45% 80%, rgba(137,219,192,.2) 0 1px, transparent 1.4px);
+  background-size: 9px 8px, 11px 10px, 7px 9px;
+  box-shadow: 0 6px 14px -8px rgba(60, 40, 60, .35);
+  opacity: 0; transform: scale(.6) rotate(-4deg); transition: opacity .16s ease, transform .3s cubic-bezier(.3,1.7,.5,1); }
+.sw-tip::before { content: ''; position: absolute; inset: 0; border: 1.6px solid var(--plum); border-radius: 99px; filter: url(#rough); }
+.sw-tip b { font-size: 17px; font-weight: 700; letter-spacing: .02em; }
+.sw-tip i { font-size: 15px; font-style: normal; font-weight: 500; color: var(--muted); }
+.sw-piece:hover .sw-tip, .sw-piece:focus-visible .sw-tip { opacity: 1; transform: rotate(-2deg); }
 .sw-piece.wiggle:hover { position: absolute; }
 .sw-piece:focus-visible { outline: 2px solid var(--plum); outline-offset: 4px; }
 
@@ -125,3 +141,49 @@ html.intro-skip .nm-abbr, html.intro-skip .only-abbr { display: none; }
 .cp-dot.dodge .tex { opacity: 1; }
 .cta-page { z-index: 2; pointer-events: none; }
 .cta-page > * { pointer-events: auto; }
+
+/* ===================== Phones ===================== */
+/* Contact: everything stacked, circles left out */
+html.mob-flow .cp-dots { display: none; }
+html.mob-flow .cta-page { position: relative; left: auto !important; top: auto !important; width: auto !important; min-height: 100vh; gap: 40px; padding: 100px 22px 96px; }
+html.mob-flow .cta-title { font-size: 46px; }
+html.mob-flow .cta-lead { margin-top: 18px; font-size: 16px; }
+html.mob-flow .cta-cv { width: 200px; height: 52px; margin-top: 26px; font-size: 16px; }
+html.mob-flow .cta-page .cta-form { width: 100%; grid-template-columns: 1fr; row-gap: 20px; }
+html.mob-flow .cta-form input, html.mob-flow .cta-form textarea { font-size: 17px; }
+html.mob-flow .cta-form button { font-size: 23px; }
+html.mob-flow .cta-dot { width: 32px; height: 32px; }
+html.mob-flow .contact-foot { left: 0 !important; width: 100% !important; bottom: 26px; text-align: center !important; }
+
+/* Home: the artwork canvas is 860 wide (home.js moves the pieces); text set larger so it reads on a phone */
+html.mob-art .hello { width: 760px; font-size: 29px; }
+html.mob-art .v.later { object-fit: cover; object-position: right top; }
+html.mob-art .sw-piece { height: auto !important; }
+html.mob-art .sw-piece > img { height: auto; }
+/* Phones have no hover: a small caption sits under each work instead */
+html.mob-art .sw-tip { left: 0 !important; right: 0 !important; top: calc(100% + 8px) !important; justify-content: center; padding: 0; background: none; box-shadow: none; opacity: 1; transform: none; transition: none; white-space: normal; text-align: center; }
+html.mob-art .sw-tip::before { display: none; }
+html.mob-art .sw-tip b { font-size: 24px; }
+html.mob-art .sw-tip i { font-size: 22px; }
+html.mob-art .sw-piece:hover .sw-tip { transform: none; }
+html.mob-art .sw-piece .sw-alt { opacity: 0; }
+html.mob-art .cta { grid-template-columns: 1fr; gap: 64px; height: auto !important; }
+html.mob-art .cta-title { font-size: 84px; }
+html.mob-art .cta-lead { font-size: 31px; }
+html.mob-art .cta-cv { width: 360px; height: 94px; font-size: 30px; }
+html.mob-art .cta-form { grid-template-columns: 1fr; row-gap: 34px; }
+html.mob-art .cta-form input, html.mob-art .cta-form textarea { font-size: 34px; padding-bottom: 14px; }
+html.mob-art .cta-form textarea { min-height: 70px; max-height: 260px; }
+html.mob-art .cta-form button { font-size: 46px; }
+html.mob-art .cta-dot { width: 60px; height: 60px; }
+html.mob-art .cta-status { font-size: 28px; }
+html.mob-art .foot-copy { font-size: 28px; }
+
+/* Let's Connect: contact details in rows (label / value) */
+.cta-info { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 28px; row-gap: 6px; margin-top: 24px; font-size: 20px; font-weight: 600; line-height: 1.4; text-align: left; }
+.cta-info div { display: contents; }
+.cta-info dd a { color: inherit; text-decoration: none; }
+.cta-info dd a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.cta-page .cta-info { justify-content: center; }
+html.mob-flow .cta-info { font-size: 16px; column-gap: 18px; }
+html.mob-art .cta-info { font-size: 31px; column-gap: 32px; }
