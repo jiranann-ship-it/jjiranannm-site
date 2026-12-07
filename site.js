@@ -226,7 +226,19 @@
 
   // ---------- Build Your Mug Friends: drag a character onto a postcard ----------
   for (const mug of document.querySelectorAll('[data-mug]')) {
-    const cards = [...mug.querySelectorAll('.mug-card')];
+    // Phones: one postcard, and the characters in a row that scrolls with arrows.
+    const cards = [...mug.querySelectorAll('.mug-card')].filter((c, i) => !MOBILE || i === 0);
+    if (MOBILE) {
+      const tray = mug.querySelector('.mug-tray');
+      const row = document.createElement('div'); row.className = 'mug-row';
+      const mk = (cls, label, d) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'mug-arr ' + cls; b.setAttribute('aria-label', label);
+        b.innerHTML = d < 0 ? '<svg viewBox="0 0 12 22" aria-hidden="true"><path d="M10 2 2 11l8 9"/></svg>' : '<svg viewBox="0 0 12 22" aria-hidden="true"><path d="M2 2l8 9-8 9"/></svg>';
+        b.addEventListener('click', () => tray.scrollBy({ left: d * tray.clientWidth * 0.8, behavior: reduceMotion ? 'auto' : 'smooth' })); return b; };
+      const prevB = mk('prev', 'More mug friends to the left', -1), nextB = mk('next', 'More mug friends to the right', 1);
+      tray.before(row); row.append(prevB, tray, nextB);
+      const upd = () => { prevB.disabled = tray.scrollLeft < 4; nextB.disabled = tray.scrollLeft > tray.scrollWidth - tray.clientWidth - 4; };
+      tray.addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true }); window.addEventListener('load', upd); upd();
+    }
     const chars = [...mug.querySelectorAll('.mug-ch')];
     const onCard = cards.map(() => null);   // character index on each card
     let order = [];                          // cards in the order they were filled

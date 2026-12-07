@@ -46,6 +46,8 @@ html.intro-on .header { opacity: 0; pointer-events: none; }
 html.intro-on .later, html.intro-on .hello span, html.intro-on .pc-piece, html.intro-on .lab { opacity: 0; }
 html.pieces-wait .pc-piece, html.pieces-wait .lab { opacity: 0; }
 .later.hit { z-index: 2; }
+.band-patch { background: url(assets/sw/lower.jpg?v=3) -310px -60px / 1440px 1270px repeat-x; pointer-events: none; }
+html.mob .band-patch { display: none; }
 .later { transition: opacity .8s ease; }
 .hello span { transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.3,1); }
 html.intro-on .hello span { transform: translateY(14px); }
@@ -120,8 +122,14 @@ html.intro-skip .nm-abbr, html.intro-skip .only-abbr { display: none; }
 .cta-form ::placeholder { color: rgba(254, 254, 242, .85); }
 .cta-form input:focus, .cta-form textarea:focus { border-bottom-color: #fefef2; }
 .cta-form button { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; margin-top: 8px; padding: 0 0 10px; border: 0; border-bottom: 2px solid #fefef2; background: none; color: #fefef2; font: 600 30px/1.1 'Urbanist', sans-serif; cursor: pointer; text-align: left; }
-.cta-dot { width: 40px; height: 40px; transition: transform .35s cubic-bezier(.3,1.8,.5,1); }
-.cta-form button:hover .cta-dot { transform: scale(1.35) translateX(-6px); }
+.cta-dot { position: relative; flex: none; display: grid; place-items: center; width: 40px; height: 40px; transition: transform .35s cubic-bezier(.3,1.8,.5,1); }
+.cta-dot > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cta-dot::after { /* hover colour: the dot turns cream-yellow */
+  content: ''; position: absolute; inset: 5%; border-radius: 50%; background: #f5ffcc; opacity: 0; transition: opacity .2s; }
+.cta-arrow { position: relative; z-index: 1; width: 58%; height: 58%; fill: none; stroke: var(--plum); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; }
+.cta-form button:hover .cta-dot, .cta-form button:focus-visible .cta-dot { transform: scale(1.25) translateX(-6px); }
+.cta-form button:hover .cta-dot::after, .cta-form button:focus-visible .cta-dot::after { opacity: 1; }
+.cta-form button:hover .cta-arrow, .cta-form button:focus-visible .cta-arrow { transform: translateX(2px); }
 .cta-form button:hover span { font-style: italic; }
 .cta-status { grid-column: 1 / -1; min-height: 1.3em; margin-top: -10px; font-size: 15px; font-weight: 600; color: #fefef2; }
 
@@ -130,7 +138,7 @@ html.intro-skip .nm-abbr, html.intro-skip .only-abbr { display: none; }
 .cta-page { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 56px; min-height: calc(100% - 105px); padding: 60px 0; text-align: center; }
 .cta-page .cta-left { display: flex; flex-direction: column; align-items: center; }
 .cta-page .cta-form { width: 620px; text-align: left; }
-.contact-foot { bottom: 34px; left: 64px !important; width: auto !important; text-align: left !important; }
+.contact-foot { bottom: 34px; }
 
 /* Contact page circles */
 .cp-dots { position: absolute; left: 0; right: 0; top: calc(50% - 430px); height: 900px; z-index: 1; }   /* stays centred with the content however tall the window is */
@@ -145,39 +153,39 @@ html.intro-skip .nm-abbr, html.intro-skip .only-abbr { display: none; }
 /* ===================== Phones ===================== */
 /* Contact: everything stacked, circles left out */
 html.mob-flow .cp-dots { display: none; }
-html.mob-flow .cta-page { position: relative; left: auto !important; top: auto !important; width: auto !important; min-height: 100vh; gap: 40px; padding: 100px 22px 96px; }
-html.mob-flow .cta-title { font-size: 46px; }
+html.mob-flow .cta-page { position: relative; left: auto !important; top: auto !important; width: auto !important; min-height: 100vh; gap: 34px; padding: 86px 22px 90px; }
+html.mob-flow .cta-title { font-size: 38px; }
 html.mob-flow .cta-lead { margin-top: 18px; font-size: 16px; }
-html.mob-flow .cta-cv { width: 200px; height: 52px; margin-top: 26px; font-size: 16px; }
+html.mob-flow .cta-cv { width: 176px; height: 46px; margin-top: 22px; font-size: 14px; }
 html.mob-flow .cta-page .cta-form { width: 100%; grid-template-columns: 1fr; row-gap: 20px; }
-html.mob-flow .cta-form input, html.mob-flow .cta-form textarea { font-size: 17px; }
-html.mob-flow .cta-form button { font-size: 23px; }
-html.mob-flow .cta-dot { width: 32px; height: 32px; }
-html.mob-flow .contact-foot { left: 0 !important; width: 100% !important; bottom: 26px; text-align: center !important; }
+html.mob-flow .cta-form input, html.mob-flow .cta-form textarea { font-size: 16px; }
+html.mob-flow .cta-form button { font-size: 19px; }
+html.mob-flow .cta-dot { width: 28px; height: 28px; }
+html.mob-flow .contact-foot { font-size: 12px; left: 0 !important; width: 100% !important; bottom: 26px; text-align: center !important; }
 
 /* Home: the artwork canvas is 860 wide (home.js moves the pieces); text set larger so it reads on a phone */
-html.mob-art .hello { width: 760px; font-size: 29px; }
+html.mob-art .hello { width: 760px; font-size: 25px; text-align: center; }
 html.mob-art .v.later { object-fit: cover; object-position: right top; }
 html.mob-art .sw-piece { height: auto !important; }
 html.mob-art .sw-piece > img { height: auto; }
 /* Phones have no hover: a small caption sits under each work instead */
 html.mob-art .sw-tip { left: 0 !important; right: 0 !important; top: calc(100% + 8px) !important; justify-content: center; padding: 0; background: none; box-shadow: none; opacity: 1; transform: none; transition: none; white-space: normal; text-align: center; }
 html.mob-art .sw-tip::before { display: none; }
-html.mob-art .sw-tip b { font-size: 24px; }
-html.mob-art .sw-tip i { font-size: 22px; }
+html.mob-art .sw-tip b { font-size: 21px; }
+html.mob-art .sw-tip i { font-size: 19px; }
 html.mob-art .sw-piece:hover .sw-tip { transform: none; }
 html.mob-art .sw-piece .sw-alt { opacity: 0; }
 html.mob-art .cta { grid-template-columns: 1fr; gap: 64px; height: auto !important; }
-html.mob-art .cta-title { font-size: 84px; }
+html.mob-art .cta-title { font-size: 70px; }
 html.mob-art .cta-lead { font-size: 31px; }
-html.mob-art .cta-cv { width: 360px; height: 94px; font-size: 30px; }
+html.mob-art .cta-cv { width: 310px; height: 80px; font-size: 26px; }
 html.mob-art .cta-form { grid-template-columns: 1fr; row-gap: 34px; }
-html.mob-art .cta-form input, html.mob-art .cta-form textarea { font-size: 34px; padding-bottom: 14px; }
+html.mob-art .cta-form input, html.mob-art .cta-form textarea { font-size: 30px; padding-bottom: 12px; }
 html.mob-art .cta-form textarea { min-height: 70px; max-height: 260px; }
-html.mob-art .cta-form button { font-size: 46px; }
-html.mob-art .cta-dot { width: 60px; height: 60px; }
-html.mob-art .cta-status { font-size: 28px; }
-html.mob-art .foot-copy { font-size: 28px; }
+html.mob-art .cta-form button { font-size: 38px; }
+html.mob-art .cta-dot { width: 50px; height: 50px; }
+html.mob-art .cta-status { font-size: 24px; }
+html.mob-art .foot-copy { font-size: 24px; }
 
 /* Let's Connect: contact details in rows (label / value) */
 .cta-info { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 28px; row-gap: 6px; margin-top: 24px; font-size: 20px; font-weight: 600; line-height: 1.4; text-align: left; }
@@ -185,5 +193,10 @@ html.mob-art .foot-copy { font-size: 28px; }
 .cta-info dd a { color: inherit; text-decoration: none; }
 .cta-info dd a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .cta-page .cta-info { justify-content: center; }
-html.mob-flow .cta-info { font-size: 16px; column-gap: 18px; }
-html.mob-art .cta-info { font-size: 31px; column-gap: 32px; }
+html.mob-flow .cta-info { font-size: 13.5px; column-gap: 16px; }
+html.mob-art .cta-info { font-size: 27px; column-gap: 28px; }
+
+/* Phones: the Let's Connect block centred like the rest of the home page */
+html.mob-art .cta-left { display: flex; flex-direction: column; align-items: center; text-align: center; }
+html.mob-art .cta-info { justify-content: center; }
+html.mob-art .cta-form { text-align: left; }

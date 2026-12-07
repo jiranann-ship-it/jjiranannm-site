@@ -7,13 +7,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=23">
 </head>
 <body>
   <div class="stage" id="stage">
-    <main class="canvas" id="top" data-h="1950" data-active="about">
+    <main class="canvas" id="top" data-h="1840" data-active="about">
 
-      <p class="tag" style="left:0;top:1880px;width:1440px;text-align:center;color:#888">© 2026 Jiranan Nampaisarn</p>
+      <p class="small credit" style="left:0;top:1770px;width:1440px;text-align:center">© 2026 Jiranan Nampaisarn</p>
 
       <!-- About me (Figma "about me"): framed portrait, name, intro; words go bold italic under the pointer like the home page -->
       <div class="ab-pic wiggle" style="left:-7px;top:86px;width:426px;height:467px">
@@ -21,7 +21,7 @@
         <img class="ab-photo" src="assets/ab/frame.png" alt="" style="left:0;top:0;width:426px;height:467px">
       </div>
       <div class="ab-name" style="left:71px;top:486px">
-        <h1>Jiranan<br>Nampaisarn</h1>
+        <h1 aria-label="Jiranan Nampaisarn">Jiranan<br>Nampaisarn</h1>
         <p>Communication Design Student</p>
       </div>
       <div class="ab-hello" style="left:559px;top:169px;width:705px">
@@ -29,7 +29,7 @@
         <p>My process often begins with research and observation, allowing ideas to take shape through experimentation, material exploration, and thoughtful design.</p>
       </div>
 
-      <div class="ab-cv" style="left:86px;top:800px;width:1290px">
+      <div class="ab-cv" style="left:86px;top:690px;width:1290px">
         <div class="ab-col">
           <section><h2 class="ab-h">Education</h2>
           <div class="ab-row"><p class="ab-yr">2024 - Present</p><div class="ab-entries"><div class="ab-entry"><p class="n">Chulalongkorn University</p><p class="d">B.F.A., Communication Design</p><p class="d">Department of Industrial Design</p><p class="d">Faculty of Architecture (English Programme)</p></div></div></div>
@@ -57,9 +57,13 @@
 
     </main>
   </div>
-  <script src="site.js?v=12"></script>
+  <script src="site.js?v=14"></script>
   <script>
     // Wrap each word of the intro so it can turn bold italic on its own.
+    // The name: each letter hops and turns pink under the pointer, like "Let's Connect!".
+    const h1 = document.querySelector('.ab-name h1');
+    let n = 0;
+    h1.innerHTML = h1.innerHTML.split('<br>').map(line => [...line].map(c => `<span aria-hidden="true" style="--i:${n++}">${c}</span>`).join('')).join('<br>');
     for (const p of document.querySelectorAll('.ab-hello p')) p.innerHTML = p.textContent.trim().split(/\s+/).map(w => `<i class="w">${w}</i>`).join(' ');
   </script>
 </body>

@@ -2,7 +2,10 @@
 (function () {
   const DESIGN_W = 1440;
   const FULL_H = 3450;
-  const SIDE_W = 450;
+  const SIDE_W = 350;   // the sidebar column (narrow, so the work gets more room)
+  // Desktop: the project grid is enlarged and slid left into the room the narrower sidebar leaves.
+  const K = 1.1, SHIFT = -90, TOP0 = 123;
+  const grow = y => TOP0 + (y - TOP0) * K;   // design y inside the grid → page y
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Symbol for each category: images + convex parts traced from each image's alpha (assets/shapes.json),
@@ -36,6 +39,76 @@
     w: parseFloat(el.style.width),
     h: parseFloat(el.style.height),
   }));
+
+  if (!site.flow) {
+    const wrap = document.createElement('div');
+    wrap.className = 'proj-wrap';
+    projs[0].el.before(wrap);
+    for (const p of projs) wrap.append(p.el);
+    Object.assign(wrap.style, { left: 0, top: 0, width: DESIGN_W + 'px', height: '1px',
+      transformOrigin: `476px ${TOP0}px`, transform: `translateX(${SHIFT}px) scale(${K})` });
+  }
+
+  // ---------- Hover: the picture wiggles once, zooms in a touch inside its frame, and shows another view ----------
+  const HOVER = {
+    'homhom-market.html': { logo: true },                                          // the moving logo, as on its page
+    'kwan-phayao.html': { img: 'assets/f/kp-poster1.jpg' },
+    'what-rests-within.html': { img: 'assets/f/wr-day5.jpg' },
+    'layer-after-layer.html': { img: 'assets/f/la-photo.jpg' },
+    'overgrown.html': { img: 'assets/f/og-4.jpg' },
+    'play-bkk.html': { img: 'assets/pb/storefront.jpg' },
+    'odeonstore.html': { img: 'assets/od/IMG_0186.jpg' },
+    'sud-soi-bangkok-noi.html': { cycle: ['assets/ss/f1.jpg', 'assets/ss/mock2.jpg'] },   // a person, then the pocket map
+    'paisarn.html': { img: 'assets/ps/turn.gif' },
+    'entwined.html': { spread: ['assets/mag/e2-l.jpg', 'assets/mag/e2-r.jpg'] },        // the magazine opens
+    'oddly-typed.html': { img: 'assets/ot/poster-back.jpg', fit: 'contain' },
+    'silver-shoes.html': { video: 'assets/sv/silver-shoes.mp4' },
+    'poofy-people.html': null, 'build-your-mug-friends.html': null,                    // these just wiggle
+  };
+  const HH_LOGO = '<div class="hh-logo"><div class="hh-group"><img class="hh-g" src="assets/hh/logo/o1.png" alt="" style="left:222.5px;top:6.0px;width:215.5px;height:186.0px"><img class="hh-g" src="assets/hh/logo/hm1.png" alt="" style="left:449.5px;top:1.0px;width:286.0px;height:191.0px"><img class="hh-g" src="assets/hh/logo/o2.png" alt="" style="left:183.0px;top:190.0px;width:233.0px;height:205.5px"><img class="hh-g" src="assets/hh/logo/hm2.png" alt="" style="left:415.0px;top:190.0px;width:307.0px;height:229.5px"></div><img class="hh-p hh-h1" src="assets/hh/logo/h1.png" alt="" style="left:66.5px;top:3.5px;width:164.0px;height:213.5px;--i:0"><img class="hh-p hh-h2" src="assets/hh/logo/h2.png" alt="" style="left:0.5px;top:192.5px;width:166.0px;height:223.5px;--i:3"><img class="hh-m" src="assets/hh/logo/m1.png" alt="" style="left:26px;width:158px;--i:0"><img class="hh-m" src="assets/hh/logo/m2.png" alt="" style="left:191px;width:116px;--i:1"><img class="hh-m" src="assets/hh/logo/m3.png" alt="" style="left:315px;width:79px;--i:2"><img class="hh-m" src="assets/hh/logo/m4.png" alt="" style="left:402px;width:99px;--i:3"><img class="hh-m" src="assets/hh/logo/m5.png" alt="" style="left:513px;width:99px;--i:4"><img class="hh-m" src="assets/hh/logo/m6.png" alt="" style="left:618px;width:118px;--i:5"></div>';
+  const px = v => parseFloat(v) || 0;
+  for (const { el } of projs) {
+    const key = el.querySelector('.hit').getAttribute('href');
+    if (!(key in HOVER)) continue;
+    let v = el.firstElementChild;
+    if (v.tagName === 'IMG') {             // a plain picture: give it a frame to zoom inside
+      const frame = document.createElement('div');
+      frame.className = 'crop';
+      for (const k of ['left', 'top', 'width', 'height']) frame.style[k] = v.style[k];
+      v.before(frame); frame.append(v);
+      Object.assign(v.style, { left: 0, top: 0, width: '100%', height: '100%' });
+      v = frame;
+    }
+    v.classList.add('pv-v');
+    const spec = HOVER[key];
+    if (!spec) { el.classList.add('pv-only'); continue; }
+    el.classList.add('pv-has');
+    // The window the picture shows through (for masked pictures, the mask's box).
+    const alt = document.createElement('div');
+    alt.className = 'pv-alt';
+    if (v.classList.contains('masked')) {
+      const [mx, my] = (v.style.maskPosition || v.style.webkitMaskPosition).split(' ').map(px);
+      const [mw, mh] = (v.style.maskSize || v.style.webkitMaskSize).split(' ').map(px);
+      Object.assign(alt.style, { left: mx + 'px', top: my + 'px', width: mw + 'px', height: mh + 'px' });
+    } else Object.assign(alt.style, { left: 0, top: 0, width: '100%', height: '100%' });
+    const pic = (src, cls) => { const i = new Image(); i.src = src; i.alt = ''; i.loading = 'lazy'; if (cls) i.className = cls; if (spec.fit) i.style.objectFit = spec.fit; return i; };
+    if (spec.img) alt.append(pic(spec.img));
+    if (spec.cycle) { alt.classList.add('pv-cycle'); spec.cycle.forEach(s => alt.append(pic(s))); }
+    if (spec.spread) { alt.classList.add('pv-spread'); alt.append(pic(spec.spread[0], 'pv-l'), pic(spec.spread[1], 'pv-r')); }
+    if (spec.logo) {
+      // Rebuilt on every hover so the letters drop in and dance again.
+      alt.classList.add('pv-logo');
+      el.addEventListener('mouseenter', () => { alt.innerHTML = HH_LOGO; });
+    }
+    if (spec.video) {
+      const vid = document.createElement('video');
+      Object.assign(vid, { src: spec.video, muted: true, loop: true, playsInline: true, preload: 'none' });
+      alt.append(vid);
+      el.addEventListener('mouseenter', () => { vid.play().catch(() => {}); });
+      el.addEventListener('mouseleave', () => { vid.pause(); vid.currentTime = 0; });
+    }
+    v.append(alt);
+  }
 
   // Phones: the sidebar becomes a row of category chips above the projects; no falling symbols.
   const FLOW = site.flow;
@@ -83,7 +156,7 @@
         p.el.style.left = p.x + 'px';
         p.el.style.top = p.y + 'px';
       }
-      site.setHeight(FULL_H);
+      site.setHeight(grow(FULL_H));
       return;
     }
     // Greedy two-column packing: each project goes to the left or right edge,
@@ -111,7 +184,7 @@
     for (const p of projs) p.el.classList.toggle('is-hidden', p.cat !== cat);
     const bottom = Math.max(...placed.map(q => q.y + q.h));
     // The footer is pinned to the canvas bottom; site.js stretches the canvas to at least one screen.
-    site.setHeight(bottom + 265);
+    site.setHeight(grow(bottom) + 265);
   }
 
   // ---------- Physics pile ----------

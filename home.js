@@ -14,21 +14,62 @@
     NAME_X = 150; NAME_Y = 150;
     nm.style.left = NAME_X + 'px'; nm.style.top = NAME_Y + 'px';
     const set = (el, l, t, w) => { el.style.left = l + 'px'; el.style.top = t + 'px'; if (w) el.style.width = w + 'px'; };
-    set(document.getElementById('hello'), 62, 330);
-    // The row of circles splits in two: the left half, then the right half below it.
-    const A = [-58.5, 454], B = [-659, 718];
-    const right = new Set(['l-ring-cream', 'l-dot-mint', 'l-semi', 'l-arch', 'l-dot-pink2']);
+    set(document.getElementById('hello'), 50, 320);
+    // The circles pile up in a staircase rising to the right, the big ones on the ground.
+    // Each entry: left, top, width of the visible shape, and an optional tilt (design units of the 860-wide canvas).
+    const pile = {
+      'l-allwork': [20, 1156, 246], 'l-ring-mint': [260, 1259, 153], 'l-ring-illus': [428, 1120, 291],
+      'l-dot-pink2': [682, 1354, 60], 'l-dot-pink': [328, 1163, 109], 'l-dot-olive': [319, 1078, 87],
+      'l-flower': [92, 935, 248], 'l-semi': [300, 809, 251], 'l-dot-mint': [553, 874, 106],
+      'l-ring-cream': [651, 935, 187], 'l-arch': [551, 690, 259, 15],
+    };
+    // How much of each image is the shape itself (the rest is transparent margin): left, top, right, bottom.
+    const ink = {
+      'l-flower': [.272, .307, .777, .817], 'l-semi': [.058, .08, .76, .788],
+      'l-ring-illus': [.178, .202, .808, .841], 'l-arch': [.077, .063, .896, .991],
+    };
+    // A second small pink dot sits beside the arch.
+    const pink2 = document.querySelector('.pc-piece img[src$="l-dot-pink2.png"]').parentElement;
+    const pink3 = pink2.cloneNode(true); pink3.classList.add('extra'); pink2.after(pink3);
+    const box = {};
     for (const p of document.querySelectorAll('.pc-piece')) {
       const name = p.querySelector('img').getAttribute('src').split('/').pop().replace('.png', '');
-      const [dx, dy] = right.has(name) ? B : A;
-      set(p, parseFloat(p.style.left) + dx, parseFloat(p.style.top) + dy);
+      const [x, y, vw, r] = p.classList.contains('extra') ? [767, 670, 60] : pile[name];
+      const [i0, j0, i1] = ink[name] || [0, 0, 1];
+      const w0 = parseFloat(p.style.width), h0 = parseFloat(p.style.height);
+      const k = vw / (w0 * (i1 - i0)), w = w0 * k, h = h0 * k;
+      const l = x - i0 * w, t = y - j0 * h;
+      set(p, l, t, w); p.style.height = h + 'px';
+      if (r) p.style.rotate = r + 'deg';
+      box[name] = { l, t, w, h, r: r || 0, cx: l + w / 2, cy: t + h / 2 };
+      const lab = p.querySelector('.aw-label');
+      if (lab) Object.assign(lab.style, { left: '50%', top: '50%', translate: '-50% -50%', fontSize: '25px' });
     }
+    // Labels: redrawn around their pieces, all at the same size.
     const labs = document.querySelector('.labs');
     labs.setAttribute('viewBox', '0 0 860 1600'); labs.setAttribute('width', 860); labs.setAttribute('height', 1600);
-    const labShift = { 'lab-hand': A, 'lab-install': A, 'lab-illus': B, 'lab-graphic': B };
-    for (const [id, [dx, dy]] of Object.entries(labShift)) document.getElementById(id).setAttribute('transform', `translate(${dx} ${dy})`);
+    const F = 19, rad = d => d * Math.PI / 180;
+    const pt = (c, rr, a) => `${(c.x + rr * Math.cos(rad(a))).toFixed(1)},${(c.y + rr * Math.sin(rad(a))).toFixed(1)}`;
+    const arc = (id, c, rr, a0, a1, sweep, txt) =>
+      `<path id="${id}" d="M${pt(c, rr, a0)} A${rr},${rr} 0 ${Math.abs(a1 - a0) > 180 ? 1 : 0} ${sweep} ${pt(c, rr, a1)}" fill="none"/>` +
+      `<text font-size="${F}" text-anchor="middle"><textPath href="#${id}" startOffset="50%">${txt}</textPath></text>`;
+    const fl = box['l-flower'], ri = box['l-ring-illus'], se = box['l-semi'], ar = box['l-arch'];
+    // Handcraft: inside the flower's hole, reading down its left side.
+    document.getElementById('lab-hand').innerHTML =
+      arc('p-hand', { x: fl.l + 0.5715 * fl.w, y: fl.t + 0.521 * fl.h + 8 }, 0.12 * fl.w, -115, -305, 0, 'Handcraft');
+    // Installation: over the top of the ring and down its right side.
+    document.getElementById('lab-install').innerHTML =
+      arc('p-install', { x: ri.l + .493 * ri.w, y: ri.t + .52 * ri.h }, .315 * ri.w + 14, -150, 30, 1, 'Installation &amp; Interactive Design');
+    // Illustration: along the flat edge of the half circle.
+    const ix = se.l + 0.0645 * se.w + 6, iy = se.t + 0.59 * se.h - 4;
+    document.getElementById('lab-illus').innerHTML =
+      `<text font-size="${F}" x="${ix}" y="${iy}" transform="rotate(-43 ${ix} ${iy})">Illustration &amp; Motion</text>`;
+    // Graphic Design: along the top of the (tilted) arch.
+    const gx = ar.l + 0.099 * ar.w, gy = ar.t - 6;
+    document.getElementById('lab-graphic').innerHTML =
+      `<g transform="rotate(${ar.r} ${ar.cx} ${ar.cy})"><text font-size="${F}" x="${gx}" y="${gy}" transform="rotate(8.5 ${gx} ${gy})">Graphic Design</text></g>`;
     // Selected Work wall: framed works in a loose two-column collage on the textured band.
-    const WALL = 1580;
+    const WALL = 1480;
     const v = document.querySelector('.v.later');
     set(v, 0, WALL - 30, 860); v.style.height = '2400px'; v.style.clipPath = 'inset(30px 0 0 0)';
     const wall = {
@@ -54,6 +95,20 @@
     };
     fitEnd();
     if (document.fonts) document.fonts.ready.then(fitEnd);
+  } else {
+    // Desktop: every piece rests ON the textured band (top 750), sunk in slightly, so nothing tucks under it, and a piece that grows
+    // on hover overlaps the band instead of slipping behind it. Bottom of each picture's visible shape, as a share of its box:
+    const GROUND = 760;   // a little into the band, so they sit on it
+    const inkBottom = { 'l-ring-illus': .841, 'l-semi': .788, 'l-flower': .817, 'l-arch': .991 };
+    for (const p of document.querySelectorAll('.pc-piece')) {
+      const name = p.querySelector('img').getAttribute('src').split('/').pop().replace('.png', '');
+      const t = parseFloat(p.style.top), h = parseFloat(p.style.height);
+      const over = t + h * (inkBottom[name] || .995) - GROUND;
+      if (over <= 0) continue;
+      p.style.top = t - over + 'px';
+      const lab = p.dataset.label && document.getElementById(p.dataset.label);
+      if (lab) lab.setAttribute('transform', `translate(0 ${-over})`);
+    }
   }
 
   // Dot positions in the name's own units (Figma Frame 18 / Layer_3), size 57.
@@ -139,17 +194,21 @@
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   function burst() {
     const pieces = [...document.querySelectorAll('.pc-piece')];
+    // Phones: every piece falls; the lowest land first so the upper ones settle on top of them.
+    const bottom = p => parseFloat(p.style.top) + parseFloat(p.style.height);
+    if (site.mobile) pieces.sort((a, b) => bottom(b) - bottom(a));
     let i = 0;
     for (const p of pieces) {
       const l = parseFloat(p.style.left), t = parseFloat(p.style.top);
       const w = parseFloat(p.style.width), h = parseFloat(p.style.height);
       const cx = l + w / 2, cy = t + h / 2;
       let frames, dur, ease = 'ease-in-out';
-      if (p.dataset.drop !== undefined) {
+      if (p.dataset.drop !== undefined || site.mobile) {
         // Falls straight down onto its spot, then bounces a few times, each bounce smaller.
         const down = 'cubic-bezier(.55,0,1,.45)', up = 'cubic-bezier(0,.55,.45,1)';
+        const H0 = site.mobile ? -Math.max(260, parseFloat(p.style.top) - 640) : -460;   // phones: from just under the intro text
         frames = [
-          { transform: 'translate(0px, -460px)', opacity: 0, offset: 0, easing: down },
+          { transform: `translate(0px, ${H0}px)`, opacity: 0, offset: 0, easing: down },
           { opacity: 1, offset: 0.1, easing: down },
           { transform: 'translate(0px, 0px) scale(1.08, 0.9)', offset: 0.42, easing: up },
           { transform: 'translate(0px, -110px) scale(0.98, 1.02)', offset: 0.6, easing: down },
@@ -181,7 +240,7 @@
         ];
         dur = 1200;
       }
-      const delay = i++ * 85;
+      const delay = i++ * (site.mobile ? 120 : 85);
       p.animate(frames, { duration: dur, delay, easing: ease, fill: 'backwards' });
       if (p.dataset.label) {
         document.getElementById(p.dataset.label).animate(
@@ -215,7 +274,11 @@
   if (root.classList.contains('intro-skip')) {
     nm.style.transform = finalTransform;
     dotsToName();
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) burstOnIntent();
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      burstOnIntent();
+      // After a refresh nobody may scroll again (the page can come back already scrolled), so drop them anyway.
+      setTimeout(() => window.dispatchEvent(new Event('scroll')), 700);
+    }
     return;
   }
 

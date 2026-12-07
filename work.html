@@ -7,11 +7,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=23">
 </head>
 <body>
   <div class="stage" id="stage">
-    <main class="canvas" id="top" data-h="3450" data-active="work">
+    <main class="canvas" id="top" data-h="3783" data-active="work">
 
       <!-- Each project is one box; work.js moves the boxes when a category is picked.
            Category keys follow the Figma sitemap. -->
@@ -160,13 +160,13 @@
     </main>
     <!-- Footer sits outside the canvas so it can stack above the pinned sidebar's pile -->
     <footer class="foot" id="foot">
-      <p class="t small" style="left:50%;transform:translateX(-50%);margin-left:0">© 2026 Jiranan Nampaisarn</p>
+      <p class="t small credit" style="left:50%;transform:translateX(-50%);margin-left:0">© 2026 Jiranan Nampaisarn</p>
     </footer>
   </div>
 
   <!-- Pinned sidebar: stays put while the page scrolls. work.js scales it with the page. -->
   <aside class="side" id="side" aria-label="Filter work by category">
-    <button class="t cat-title" data-cat="all" style="left:64px;top:118px;font-size:40px;font-weight:700">All Work</button>
+    <button class="t cat-title" data-cat="all" style="left:64px;top:122px;font-size:32px;font-weight:700">All Work</button>
     <div class="rot side-icon" data-icon="illustration" style="left:47.38px;top:198.14px;width:94.35px;height:80.48px">
       <img src="assets/card-1.png" alt="" style="width:81.54px;height:62.37px;transform:rotate(14.21deg)">
     </div>
@@ -182,8 +182,8 @@
     <canvas id="pile" aria-hidden="true"></canvas>
   </aside>
 
-  <script src="site.js?v=12"></script>
+  <script src="site.js?v=14"></script>
   <script src="assets/matter.min.js"></script>
-  <script src="work.js?v=12"></script>
+  <script src="work.js?v=18"></script>
 </body>
 </html>
