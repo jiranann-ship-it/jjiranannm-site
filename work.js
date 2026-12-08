@@ -55,7 +55,7 @@
     'kwan-phayao.html': { img: 'assets/f/kp-poster1.jpg' },
     'what-rests-within.html': { img: 'assets/f/wr-day5.jpg' },
     'layer-after-layer.html': { img: 'assets/f/la-photo.jpg' },
-    'overgrown.html': { img: 'assets/f/og-4.jpg' },
+    'overgrown.html': { img: 'assets/f/og-1.jpg' },                               // the last lookbook photo
     'play-bkk.html': { img: 'assets/pb/storefront.jpg' },
     'odeonstore.html': { img: 'assets/od/IMG_0186.jpg' },
     'sud-soi-bangkok-noi.html': { cycle: ['assets/ss/f1.jpg', 'assets/ss/mock2.jpg'] },   // a person, then the pocket map
