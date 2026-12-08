@@ -93,9 +93,9 @@
       listeners.forEach(fn => fn(site));
       return;
     }
-    // Desktop: the page sits in a centred frame about 68% of the window wide (never narrower than 980 px,
+    // Desktop: the page sits in a centred frame about 88% of the window wide (never narrower than 1100 px,
     // never wider than the window), so everything reads a size smaller and scrolls less.
-    const frameW = MOBILE ? window.innerWidth : Math.min(window.innerWidth, Math.max(window.innerWidth * 0.68, 980));
+    const frameW = MOBILE ? window.innerWidth : Math.min(window.innerWidth, Math.max(window.innerWidth * 0.88, 1100));
     const s = Math.min(frameW / DW, 1.5);
     site.scale = s;
     site.left = (stage.clientWidth - DW * s) / 2;
