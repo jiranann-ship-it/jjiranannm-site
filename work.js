@@ -127,7 +127,7 @@
     foot.style.order = 999;
   }
 
-  let scale = 1, viewH = 1000;
+  let scale = 1, viewH = 1000, OUT = 0;   // OUT: design px from the window's left edge to the sidebar
   function fitSide({ scale: s, left }) {
     if (FLOW) return;
     scale = s;
@@ -136,11 +136,14 @@
     side.style.transform = `translate(${left}px, 0) scale(${s})`;
     foot.style.transform = `translateX(${left}px) scale(${s})`;
     const dpr = window.devicePixelRatio || 1;
-    pile.style.width = SIDE_W + 'px';
+    // The pile runs from the window's left edge (past the page frame) to the sidebar's right side.
+    OUT = left / s;
+    pile.style.left = -OUT + 'px';
+    pile.style.width = SIDE_W + OUT + 'px';
     pile.style.height = viewH + 'px';
-    pile.width = Math.round(SIDE_W * s * dpr);
+    pile.width = Math.round((SIDE_W + OUT) * s * dpr);
     pile.height = Math.round(viewH * s * dpr);
-    ctx.setTransform(s * dpr, 0, 0, s * dpr, 0, 0);
+    ctx.setTransform(s * dpr, 0, 0, s * dpr, OUT * s * dpr, 0);
     placeWalls();
   }
 
@@ -194,7 +197,7 @@
   const FLOOR = 0x1, WALL = 0x2, GEN = [0x4, 0x8];
   let gen = 0;
   const wallOpts = { isStatic: true, friction: 0.8 };
-  const floor = Bodies.rectangle(SIDE_W / 2, 0, SIDE_W * 3, 60, { ...wallOpts, collisionFilter: { category: FLOOR } });
+  const floor = Bodies.rectangle(SIDE_W / 2, 0, 4000, 60, { ...wallOpts, collisionFilter: { category: FLOOR } });
   const wallL = Bodies.rectangle(-30, 0, 60, 6000, { ...wallOpts, collisionFilter: { category: WALL } });
   const wallR = Bodies.rectangle(SIDE_W + 30, 0, 60, 6000, { ...wallOpts, collisionFilter: { category: WALL } });
   Composite.add(world, [floor, wallL, wallR]);
@@ -202,7 +205,7 @@
 
   function placeWalls() {
     Body.setPosition(floor, { x: SIDE_W / 2, y: viewH + 30 });
-    Body.setPosition(wallL, { x: -30, y: viewH - 2800 });
+    Body.setPosition(wallL, { x: -OUT - 30, y: viewH - 2800 });
     Body.setPosition(wallR, { x: SIDE_W + 30, y: viewH - 2800 });
   }
 
@@ -256,7 +259,7 @@
 
     // Enough symbols to fill the bottom of the sidebar without reaching the labels.
     const free = Math.max(viewH - 480, 220);
-    const count = Math.round(Math.min(30, Math.max(10, (SIDE_W * free * 0.5) / 6500)));
+    const count = Math.round(Math.min(44, Math.max(10, ((SIDE_W + OUT) * free * 0.5) / 6500)));
 
     const kinds = cat === 'all' ? CATS : [cat];
     for (let i = 0; i < count; i++) {
@@ -265,7 +268,7 @@
       const fire = () => {
         const b = makePiece(kind, from.x + rand(-8, 8), from.y + rand(-8, 8), FLOOR | WALL);
         // A soft hop out of the icon, a slow turn, then gravity takes it down to the pile.
-        Body.setVelocity(b, { x: rand(0.8, 3.4), y: rand(-4.6, -2.2) });
+        Body.setVelocity(b, { x: rand(-0.4 - OUT / 90, 3.4), y: rand(-4.6, -2.2) });   // some fly left into the margin
         Body.setAngularVelocity(b, rand(-0.045, 0.045));
         Composite.add(world, b);
         pieces.push(b);
@@ -285,7 +288,7 @@
   let last = null;
   window.addEventListener('pointermove', e => {
     const x = (e.clientX - site.left) / scale, y = e.clientY / scale;
-    if (last && x >= 0 && x <= SIDE_W) {
+    if (last && x >= -OUT && x <= SIDE_W) {
       const vx = x - last.x, vy = y - last.y;
       for (const b of Query.point(pieces, { x, y })) {
         Body.applyForce(b, { x, y }, { x: vx * 0.00045 * b.mass, y: (vy * 0.00045 - 0.0035) * b.mass });
@@ -296,7 +299,7 @@
 
   function draw(now) {
     if (!reduceMotion) Engine.update(engine, 1000 / 60);
-    ctx.clearRect(0, 0, SIDE_W, viewH);
+    ctx.clearRect(-OUT, 0, SIDE_W + OUT, viewH);
     pieces = pieces.filter(b => {
       if (b.plugin.leaving && b.position.y > viewH + 260) { Composite.remove(world, b); return false; }
       return true;

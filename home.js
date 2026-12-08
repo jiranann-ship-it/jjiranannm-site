@@ -109,6 +109,21 @@
       const lab = p.dataset.label && document.getElementById(p.dataset.label);
       if (lab) lab.setAttribute('transform', `translate(0 ${-over})`);
     }
+    // The opening screen fills the window: the circles rest on the band at the bottom of the screen
+    // (a sliver of it shows), the name and intro sit a little lower to balance it; the rest moves down with the band.
+    // Capped, so tall screens don't open up big empty gaps; there the wall simply peeks in from below.
+    const extra = Math.min(130, Math.max(0, (window.innerHeight - 36) / site.scale - 750));
+    if (extra > 0) {
+      const lift = Math.round(extra * 0.3);
+      NAME_Y += lift; nm.style.top = NAME_Y + 'px';
+      const hello = document.getElementById('hello');
+      hello.style.top = parseFloat(hello.style.top) + lift + 'px';
+      for (const el of document.querySelectorAll('#top > :not(#nm):not(#hello)')) {
+        const t = parseFloat(el.style.top);
+        if (!isNaN(t)) el.style.top = t + extra + 'px';
+      }
+      site.setHeight(Number(document.getElementById('top').dataset.h) + extra);
+    }
   }
 
   // Dot positions in the name's own units (Figma Frame 18 / Layer_3), size 57.

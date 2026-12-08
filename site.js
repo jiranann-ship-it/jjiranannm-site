@@ -93,11 +93,20 @@
       listeners.forEach(fn => fn(site));
       return;
     }
-    const s = Math.min(window.innerWidth / DW, 1.5);
+    // Desktop: the page sits in a centred frame about 68% of the window wide (never narrower than 980 px,
+    // never wider than the window), so everything reads a size smaller and scrolls less.
+    const frameW = MOBILE ? window.innerWidth : Math.min(window.innerWidth, Math.max(window.innerWidth * 0.68, 980));
+    const s = Math.min(frameW / DW, 1.5);
     site.scale = s;
     site.left = (stage.clientWidth - DW * s) / 2;
     stage.style.setProperty('--s', s);
-    if (!MOBILE) header.style.transform = `translateX(${site.left}px) scale(${s})`;
+    if (!MOBILE) {
+      // The top bar keeps its full width (as before the frame); only the page content sits in the frame.
+      header.style.transform = `scale(${Math.min(window.innerWidth / DW, 1.5)})`;
+      // Backgrounds marked .bleed run to the window edges.
+      const out = site.left / s;
+      for (const el of canvas.querySelectorAll('.bleed')) { el.style.left = -out + 'px'; el.style.width = DW + 2 * out + 'px'; }
+    }
     // Never shorter than the window, so a page's footer sits at the bottom of the screen.
     const h = Math.max(H, window.innerHeight / s);
     canvas.style.height = h + 'px';

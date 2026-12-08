@@ -46,6 +46,8 @@ html.intro-on .header { opacity: 0; pointer-events: none; }
 html.intro-on .later, html.intro-on .hello span, html.intro-on .pc-piece, html.intro-on .lab { opacity: 0; }
 html.pieces-wait .pc-piece, html.pieces-wait .lab { opacity: 0; }
 .later.hit { z-index: 2; }
+.band-bg { background: url(assets/sw/lower.jpg?v=3) center top / 1440px 1270px repeat-x; }
+html.mob .band-bg { display: none; }
 .band-patch { background: url(assets/sw/lower.jpg?v=3) -310px -60px / 1440px 1270px repeat-x; pointer-events: none; }
 html.mob .band-patch { display: none; }
 .later { transition: opacity .8s ease; }
